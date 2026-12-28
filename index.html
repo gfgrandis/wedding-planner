@@ -85,7 +85,7 @@
             <span id="badgeBudget" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950">Rp 0</span>
           </div>
           <div class="font-serif-title text-2xl font-semibold mt-3">Budget</div>
-          <p class="text-xs text-amber-800 mt-1">Estimasi, aktual & sisa (Google Sheets)</p>
+          <p class="text-xs text-amber-800 mt-1">Estimasi, realisasi & selisih (Google Sheets)</p>
         </button>
       </div>
     </section>
@@ -309,48 +309,77 @@
 
     <!-- ================= TAB 4: BUDGET ================= -->
     <div id="tab-budget" class="tab-panel hidden space-y-6">
-      <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
           <p class="text-xs text-stone-500 font-medium">Total Estimasi</p>
           <p id="budgetEst" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
         </div>
         <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-          <p class="text-xs text-amber-700 font-medium">Sudah Dibayar</p>
-          <p id="budgetPaid" class="text-xl font-bold text-amber-700 mt-1">Rp 0</p>
+          <p class="text-xs text-stone-700 font-medium">Total Realisasi</p>
+          <p id="budgetActual" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
         </div>
         <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-          <p class="text-xs text-emerald-700 font-medium">Sisa Estimasi</p>
-          <p id="budgetRem" class="text-xl font-bold text-emerald-700 mt-1">Rp 0</p>
+          <p class="text-xs text-stone-500 font-medium">Selisih (Realisasi - Est)</p>
+          <p id="budgetDiff" class="text-xl font-bold text-emerald-700 mt-1">Rp 0</p>
+          <p id="budgetDiffNote" class="text-[11px] text-stone-500 mt-0.5">Sesuai estimasi</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-amber-700 font-medium">Sudah Dibayar</p>
+          <p id="budgetPaid" class="text-xl font-bold text-amber-700 mt-1">Rp 0</p>
         </div>
       </section>
 
       <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
         <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Pos Budget</h2>
-        <form id="budgetForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <form id="budgetForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
           <input id="budgetName" type="text" required placeholder="Pos (mis. Catering)"
             class="lg:col-span-2 px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <select id="budgetLokasi" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            <option value="Subang">Subang</option>
+            <option value="Jember">Jember</option>
+            <option value="Subang/Jember">Subang/Jember</option>
+          </select>
           <input id="budgetEstInput" type="number" min="0" required placeholder="Estimasi (Rp)"
+            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <input id="budgetActualInput" type="number" min="0" value="0" placeholder="Realisasi (Rp)"
             class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
           <input id="budgetPaidInput" type="number" min="0" value="0" placeholder="Dibayar (Rp)"
             class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white hover:bg-amber-800">
-            Tambah
-          </button>
+          <div class="sm:col-span-2 lg:col-span-6 flex justify-end">
+            <button type="submit" class="w-full sm:w-auto px-5 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white hover:bg-amber-800">
+              Tambah Pos Budget
+            </button>
+          </div>
         </form>
       </section>
 
-      <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-x-auto">
-        <table class="w-full text-sm text-left">
-          <thead class="bg-stone-50 text-stone-600 text-xs uppercase border-b border-stone-200">
-            <tr>
-              <th class="px-4 py-3">Pos Budget</th>
-              <th class="px-4 py-3 text-right">Estimasi</th>
-              <th class="px-4 py-3 text-right">Dibayar</th>
-              <th class="px-4 py-3 text-right">Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="budgetTableBody" class="divide-y divide-stone-100"></tbody>
-        </table>
+      <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-medium text-stone-500">Daftar Pos Budget</span>
+          <select id="filterBudgetLokasi" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            <option value="all">Semua Lokasi</option>
+            <option value="Subang">Subang</option>
+            <option value="Jember">Jember</option>
+            <option value="Subang/Jember">Subang/Jember</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-stone-50 text-stone-600 text-xs uppercase border-b border-stone-200">
+              <tr>
+                <th class="px-4 py-3">Pos Budget</th>
+                <th class="px-4 py-3">Lokasi</th>
+                <th class="px-4 py-3 text-right">Estimasi</th>
+                <th class="px-4 py-3 text-right">Realisasi</th>
+                <th class="px-4 py-3 text-right">Selisih</th>
+                <th class="px-4 py-3 text-right">Dibayar</th>
+                <th class="px-4 py-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="budgetTableBody" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
       </section>
     </div>
 
@@ -369,7 +398,7 @@
       }
     });
 
-    const API_URL = "https://script.google.com/macros/s/AKfycbxifp8FhRRw_qyGAH4j4fFXz43LOwAEvUybJXaSO4-vTm6dhbeGvoFJxn_21vanlUQ/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxCHQqLAmCG9lzmbOhL4BDDaKqL4uHUMOAnUd9FNtP_GIZYb755IX9BZ4w44KhBS98/exec";
     const STORAGE_KEYS = { tasks: "wgf_tasks_v1", vendors: "wgf_vendors_v1", budget: "wgf_budget_v1" };
 
     function safeRead(key) {
@@ -454,8 +483,16 @@
     document.getElementById("filterCategory").addEventListener("change", renderTable);
     document.getElementById("filterLokasi").addEventListener("change", renderTable);
     document.getElementById("filterStatus").addEventListener("change", renderTable);
+    document.getElementById("filterBudgetLokasi").addEventListener("change", renderBudget);
 
     function formatRp(n) { return "Rp " + (Number(n) || 0).toLocaleString("id-ID"); }
+
+    function formatDiffRp(diff) {
+      const val = Number(diff) || 0;
+      if (val > 0) return "+" + formatRp(val);
+      if (val < 0) return "-" + formatRp(Math.abs(val));
+      return formatRp(0);
+    }
 
     function setSyncStatus(text, type = "neutral") {
       const el = document.getElementById("syncStatus");
@@ -768,7 +805,9 @@
         budgetItems = rows.map(r => ({
           id: String(r.id),
           name: String(r.name || ""),
+          lokasi: String(r.lokasi || "Subang"),
           est: Number(r.est) || 0,
+          actual: Number(r.actual) || 0,
           paid: Number(r.paid) || 0
         }));
         loaded.budget = true;
@@ -785,12 +824,15 @@
       const item = {
         id: String(Date.now()),
         name: document.getElementById("budgetName").value.trim(),
+        lokasi: document.getElementById("budgetLokasi").value,
         est: Number(document.getElementById("budgetEstInput").value) || 0,
+        actual: Number(document.getElementById("budgetActualInput").value) || 0,
         paid: Number(document.getElementById("budgetPaidInput").value) || 0
       };
       budgetItems.unshift(item);
       safeWrite(STORAGE_KEYS.budget, budgetItems);
       e.target.reset();
+      document.getElementById("budgetActualInput").value = 0;
       document.getElementById("budgetPaidInput").value = 0;
       renderBudget();
       try {
@@ -812,20 +854,60 @@
     }
 
     function renderBudget() {
-      const est = budgetItems.reduce((s, b) => s + (Number(b.est) || 0), 0);
-      const paid = budgetItems.reduce((s, b) => s + (Number(b.paid) || 0), 0);
+      const lokFilter = document.getElementById("filterBudgetLokasi").value;
+      const filtered = budgetItems.filter(b => lokFilter === "all" || (b.lokasi || "Subang") === lokFilter);
+
+      const est = filtered.reduce((s, b) => s + (Number(b.est) || 0), 0);
+      const actual = filtered.reduce((s, b) => s + (Number(b.actual) || 0), 0);
+      const paid = filtered.reduce((s, b) => s + (Number(b.paid) || 0), 0);
+      const diff = actual - est;
+
       document.getElementById("budgetEst").textContent = formatRp(est);
+      document.getElementById("budgetActual").textContent = formatRp(actual);
       document.getElementById("budgetPaid").textContent = formatRp(paid);
-      document.getElementById("budgetRem").textContent = formatRp(est - paid);
-      document.getElementById("badgeBudget").textContent = formatRp(est);
+
+      const diffEl = document.getElementById("budgetDiff");
+      const noteEl = document.getElementById("budgetDiffNote");
+      diffEl.textContent = formatDiffRp(diff);
+      if (diff > 0) {
+        diffEl.className = "text-xl font-bold text-rose-700 mt-1";
+        noteEl.textContent = "Over budget dari estimasi";
+      } else if (diff < 0) {
+        diffEl.className = "text-xl font-bold text-emerald-700 mt-1";
+        noteEl.textContent = "Hemat dari estimasi";
+      } else {
+        diffEl.className = "text-xl font-bold text-stone-700 mt-1";
+        noteEl.textContent = "Sesuai estimasi";
+      }
+
+      const allEst = budgetItems.reduce((s, b) => s + (Number(b.est) || 0), 0);
+      document.getElementById("badgeBudget").textContent = formatRp(allEst);
+
       const tbody = document.getElementById("budgetTableBody");
-      if (!budgetItems.length) { tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-stone-400">Belum ada pos budget.</td></tr>`; return; }
-      tbody.innerHTML = budgetItems.map(b => `<tr class="hover:bg-stone-50">
-        <td class="px-4 py-3 font-medium">${escapeHtml(b.name)}</td>
-        <td class="px-4 py-3 text-right">${formatRp(b.est)}</td>
-        <td class="px-4 py-3 text-right text-amber-700 font-medium">${formatRp(b.paid)}</td>
-        <td class="px-4 py-3 text-right"><button type="button" onclick="deleteBudget('${escapeJs(b.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
-      </tr>`).join("");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-stone-400">Belum ada pos budget.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(b => {
+        const bEst = Number(b.est) || 0;
+        const bAct = Number(b.actual) || 0;
+        const bPaid = Number(b.paid) || 0;
+        const bDiff = bAct - bEst;
+        const diffCls = bDiff > 0 ? "text-rose-700" : bDiff < 0 ? "text-emerald-700" : "text-stone-600";
+
+        return `<tr class="hover:bg-stone-50">
+          <td class="px-4 py-3 font-medium">${escapeHtml(b.name)}</td>
+          <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(b.lokasi || "Subang")}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap">${formatRp(bEst)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap">${formatRp(bAct)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap font-semibold ${diffCls}">${formatDiffRp(bDiff)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap text-amber-700 font-medium">${formatRp(bPaid)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap">
+            <button type="button" onclick="deleteBudget('${escapeJs(b.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>
+          </td>
+        </tr>`;
+      }).join("");
     }
 
     function exportCSV() {
