@@ -96,6 +96,15 @@
           </select>
         </div>
         <div>
+          <label class="block text-xs font-medium text-stone-600 mb-1">Lokasi</label>
+          <select id="guestLokasi"
+            class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-stone-400">
+            <option value="Subang">Subang</option>
+            <option value="Jember">Jember</option>
+            <option value="Subang/Jember">Subang/Jember</option>
+          </select>
+        </div>
+        <div>
           <label class="block text-xs font-medium text-stone-600 mb-1">Jumlah Orang (Pax)</label>
           <input id="guestPax" type="number" min="1" value="1"
             class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
@@ -109,7 +118,7 @@
             <option value="declined">Tidak Hadir</option>
           </select>
         </div>
-        <div>
+        <div class="sm:col-span-2 lg:col-span-3">
           <label class="block text-xs font-medium text-stone-600 mb-1">Catatan</label>
           <input id="guestNotes" type="text" placeholder="Meja 1 / alergi makanan"
             class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
@@ -125,10 +134,10 @@
 
     <!-- Filter & Daftar Tamu -->
     <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
-      <div class="p-4 border-b border-stone-200 flex flex-col sm:flex-row gap-3 justify-between">
-        <input id="searchInput" type="text" oninput="renderTable()" placeholder="Cari nama, WA, atau catatan..."
-          class="w-full sm:w-72 px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
-        <div class="flex gap-2">
+      <div class="p-4 border-b border-stone-200 flex flex-col sm:flex-row flex-wrap gap-3 justify-between">
+        <input id="searchInput" type="text" oninput="renderTable()" placeholder="Cari nama, WA, lokasi, atau catatan..."
+          class="w-full sm:w-64 px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
+        <div class="flex flex-wrap gap-2">
           <select id="filterCategory" onchange="renderTable()"
             class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
             <option value="all">Semua Kategori</option>
@@ -139,6 +148,13 @@
             <option value="Kantor">Kantor</option>
             <option value="VIP">VIP</option>
             <option value="Umum">Umum</option>
+          </select>
+          <select id="filterLokasi" onchange="renderTable()"
+            class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            <option value="all">Semua Lokasi</option>
+            <option value="Subang">Subang</option>
+            <option value="Jember">Jember</option>
+            <option value="Subang/Jember">Subang/Jember</option>
           </select>
           <select id="filterStatus" onchange="renderTable()"
             class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
@@ -156,6 +172,7 @@
             <tr>
               <th class="px-4 py-3">Tamu</th>
               <th class="px-4 py-3">Kategori</th>
+              <th class="px-4 py-3">Lokasi</th>
               <th class="px-4 py-3 text-center">Pax</th>
               <th class="px-4 py-3">Status</th>
               <th class="px-4 py-3">Catatan</th>
@@ -164,7 +181,7 @@
           </thead>
           <tbody id="guestTableBody" class="divide-y divide-stone-100">
             <tr>
-              <td colspan="6" class="px-4 py-10 text-center text-stone-400">Memuat data dari Google Sheets...</td>
+              <td colspan="7" class="px-4 py-10 text-center text-stone-400">Memuat data dari Google Sheets...</td>
             </tr>
           </tbody>
         </table>
@@ -201,7 +218,7 @@
         setSyncStatus("Gagal memuat", "error");
         document.getElementById("guestTableBody").innerHTML = `
           <tr>
-            <td colspan="6" class="px-4 py-8 text-center text-rose-600">
+            <td colspan="7" class="px-4 py-8 text-center text-rose-600">
               Gagal mengambil data dari Google Sheet. Pastikan Apps Script sudah di-deploy sebagai Web App (Who has access: Anyone).
             </td>
           </tr>`;
@@ -222,6 +239,7 @@
         name: document.getElementById("guestName").value.trim(),
         phone: document.getElementById("guestPhone").value.trim(),
         category: document.getElementById("guestCategory").value,
+        lokasi: document.getElementById("guestLokasi").value,
         pax: Number(document.getElementById("guestPax").value) || 1,
         rsvp_status: document.getElementById("guestStatus").value,
         notes: document.getElementById("guestNotes").value.trim()
@@ -268,6 +286,7 @@
       document.getElementById("guestName").value = g.name || "";
       document.getElementById("guestPhone").value = g.phone || "";
       document.getElementById("guestCategory").value = g.category || "Umum";
+      document.getElementById("guestLokasi").value = g.lokasi || "Subang";
       document.getElementById("guestPax").value = Number(g.pax) || 1;
       document.getElementById("guestStatus").value = g.rsvp_status || "pending";
       document.getElementById("guestNotes").value = g.notes || "";
@@ -319,21 +338,24 @@
       renderStats();
       const q = document.getElementById("searchInput").value.toLowerCase();
       const cat = document.getElementById("filterCategory").value;
+      const lok = document.getElementById("filterLokasi").value;
       const st = document.getElementById("filterStatus").value;
 
       const filtered = guests.filter(g => {
         const matchQ =
           String(g.name || "").toLowerCase().includes(q) ||
           String(g.phone || "").toLowerCase().includes(q) ||
+          String(g.lokasi || "").toLowerCase().includes(q) ||
           String(g.notes || "").toLowerCase().includes(q);
         const matchCat = cat === "all" || g.category === cat;
+        const matchLok = lok === "all" || g.lokasi === lok;
         const matchSt = st === "all" || (g.rsvp_status || "pending") === st;
-        return matchQ && matchCat && matchSt;
+        return matchQ && matchCat && matchLok && matchSt;
       });
 
       const tbody = document.getElementById("guestTableBody");
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-10 text-center text-stone-400">Belum ada data tamu yang cocok.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-10 text-center text-stone-400">Belum ada data tamu yang cocok.</td></tr>`;
         return;
       }
 
@@ -346,6 +368,7 @@
               <div class="text-xs text-stone-500">${escapeHtml(g.phone || "-")}</div>
             </td>
             <td class="px-4 py-3 text-stone-700">${escapeHtml(g.category || "Umum")}</td>
+            <td class="px-4 py-3 text-stone-700 whitespace-nowrap">${escapeHtml(g.lokasi || "-")}</td>
             <td class="px-4 py-3 text-center font-medium">${Number(g.pax) || 1}</td>
             <td class="px-4 py-3">${badgeStatus(g.rsvp_status)}</td>
             <td class="px-4 py-3 text-stone-600 text-xs">${escapeHtml(g.notes || "-")}</td>
@@ -360,7 +383,7 @@
     }
 
     function exportCSV() {
-      const headers = ["id", "name", "phone", "category", "pax", "rsvp_status", "notes"];
+      const headers = ["id", "name", "phone", "category", "lokasi", "pax", "rsvp_status", "notes"];
       const rows = guests.map(g => headers.map(h => `"${String(g[h] ?? "").replace(/"/g, '""')}"`).join(","));
       const csv = [headers.join(","), ...rows].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
