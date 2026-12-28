@@ -808,4 +808,43 @@
         setSyncStatus("Menghapus...", "loading");
         await apiPost("Budget", { action: "delete", id: String(id) });
         setSyncStatus("Tersinkron", "ok");
-      } catch { setSyncStatus("Gagal hapus", "
+      } catch { setSyncStatus("Gagal hapus", "error"); }
+    }
+
+    function renderBudget() {
+      const est = budgetItems.reduce((s, b) => s + (Number(b.est) || 0), 0);
+      const paid = budgetItems.reduce((s, b) => s + (Number(b.paid) || 0), 0);
+      document.getElementById("budgetEst").textContent = formatRp(est);
+      document.getElementById("budgetPaid").textContent = formatRp(paid);
+      document.getElementById("budgetRem").textContent = formatRp(est - paid);
+      document.getElementById("badgeBudget").textContent = formatRp(est);
+      const tbody = document.getElementById("budgetTableBody");
+      if (!budgetItems.length) { tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-stone-400">Belum ada pos budget.</td></tr>`; return; }
+      tbody.innerHTML = budgetItems.map(b => `<tr class="hover:bg-stone-50">
+        <td class="px-4 py-3 font-medium">${escapeHtml(b.name)}</td>
+        <td class="px-4 py-3 text-right">${formatRp(b.est)}</td>
+        <td class="px-4 py-3 text-right text-amber-700 font-medium">${formatRp(b.paid)}</td>
+        <td class="px-4 py-3 text-right"><button type="button" onclick="deleteBudget('${escapeJs(b.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
+      </tr>`).join("");
+    }
+
+    function exportCSV() {
+      const headers = ["id", "name", "phone", "category", "lokasi", "pax", "rsvp_status", "notes"];
+      const rows = guests.map(g => headers.map(h => `"${String(g[h] ?? "").replace(/"/g, '""')}"`).join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "daftar-tamu-wedding.csv"; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) { return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+    function escapeJs(str) { return String(str ?? "").replace(/['"\\]/g, "\\$&"); }
+
+    renderTasks();
+    renderVendors();
+    renderBudget();
+  </script>
+</body>
+</html>
