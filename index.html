@@ -65,7 +65,7 @@
             <span id="badgeTasks" class="text-xs px-2.5 py-0.5 rounded-full bg-sky-200 text-sky-950">0/0</span>
           </div>
           <div class="font-serif-title text-2xl font-semibold mt-3">List Task</div>
-          <p class="text-xs text-sky-800 mt-1">Checklist persiapan acara</p>
+          <p class="text-xs text-sky-800 mt-1">Checklist persiapan acara (Google Sheets)</p>
         </button>
 
         <button type="button" data-open-tab="vendors"
@@ -75,7 +75,7 @@
             <span id="badgeVendors" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950">0</span>
           </div>
           <div class="font-serif-title text-2xl font-semibold mt-3">List Vendor</div>
-          <p class="text-xs text-emerald-800 mt-1">Kontrak, DP & PIC vendor</p>
+          <p class="text-xs text-emerald-800 mt-1">Kontrak, DP & PIC vendor (Google Sheets)</p>
         </button>
 
         <button type="button" data-open-tab="budget"
@@ -85,7 +85,7 @@
             <span id="badgeBudget" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950">Rp 0</span>
           </div>
           <div class="font-serif-title text-2xl font-semibold mt-3">Budget</div>
-          <p class="text-xs text-amber-800 mt-1">Estimasi, aktual & sisa</p>
+          <p class="text-xs text-amber-800 mt-1">Estimasi, aktual & sisa (Google Sheets)</p>
         </button>
       </div>
     </section>
@@ -379,15 +379,32 @@
       try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
     }
 
+    let activeTab = null;
     let guests = [];
-    let guestsLoaded = false;
     let tasks = safeRead(STORAGE_KEYS.tasks);
     let vendors = safeRead(STORAGE_KEYS.vendors);
     let budgetItems = safeRead(STORAGE_KEYS.budget);
+    const loaded = { guests: false, tasks: false, vendors: false, budget: false };
 
     const LABELS = { guests: "List Tamu", tasks: "List Task", vendors: "List Vendor", budget: "Budget" };
 
+    async function apiGet(sheetName) {
+      const res = await fetch(`${API_URL}?sheet=${encodeURIComponent(sheetName)}`, { method: "GET" });
+      const json = await res.json();
+      if (json.status !== "ok") throw new Error(json.message || "Gagal memuat");
+      return Array.isArray(json.data) ? json.data : [];
+    }
+
+    async function apiPost(sheetName, body) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify({ sheet: sheetName, ...body })
+      });
+      return await res.json();
+    }
+
     function goHome() {
+      activeTab = null;
       document.getElementById("home-menu").classList.remove("hidden");
       document.getElementById("subnav-bar").classList.add("hidden");
       document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
@@ -399,6 +416,7 @@
     function switchTab(tab) {
       const panel = document.getElementById("tab-" + tab);
       if (!panel) return;
+      activeTab = tab;
       document.getElementById("home-menu").classList.add("hidden");
       document.getElementById("subnav-bar").classList.remove("hidden");
       document.getElementById("activeMenuLabel").textContent = LABELS[tab] || "";
@@ -409,8 +427,19 @@
       document.getElementById("refreshBtn").classList.toggle("hidden", !isGuests);
       document.getElementById("exportBtn").classList.toggle("hidden", !isGuests);
 
-      if (isGuests && !guestsLoaded) fetchGuests();
+      if (tab === "guests" && !loaded.guests) fetchGuests();
+      if (tab === "tasks" && !loaded.tasks) fetchTasks();
+      if (tab === "vendors" && !loaded.vendors) fetchVendors();
+      if (tab === "budget" && !loaded.budget) fetchBudget();
+
       window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function refreshActiveTab() {
+      if (activeTab === "tasks") return fetchTasks();
+      if (activeTab === "vendors") return fetchVendors();
+      if (activeTab === "budget") return fetchBudget();
+      return fetchGuests();
     }
 
     document.querySelectorAll("[data-open-tab]").forEach(btn => {
@@ -418,7 +447,7 @@
     });
     document.getElementById("brandHomeBtn").addEventListener("click", goHome);
     document.getElementById("backHomeBtn").addEventListener("click", goHome);
-    document.getElementById("refreshBtn").addEventListener("click", fetchGuests);
+    document.getElementById("refreshBtn").addEventListener("click", refreshActiveTab);
     document.getElementById("exportBtn").addEventListener("click", exportCSV);
     document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
     document.getElementById("searchInput").addEventListener("input", renderTable);
@@ -438,13 +467,12 @@
       else el.className += "bg-stone-100 text-stone-600";
     }
 
+    // Guests
     async function fetchGuests() {
       setSyncStatus("Memuat...", "loading");
       try {
-        const res = await fetch(API_URL, { method: "GET" });
-        const json = await res.json();
-        guests = Array.isArray(json.data) ? json.data : [];
-        guestsLoaded = true;
+        guests = await apiGet("Guests");
+        loaded.guests = true;
         setSyncStatus("Tersinkron", "ok");
         renderTable();
       } catch (err) {
@@ -452,7 +480,7 @@
         setSyncStatus("Gagal memuat", "error");
         document.getElementById("badgeGuests").textContent = "0";
         document.getElementById("guestTableBody").innerHTML =
-          `<tr><td colspan="7" class="px-4 py-8 text-center text-rose-600">Gagal mengambil data dari Google Sheet.</td></tr>`;
+          `<tr><td colspan="7" class="px-4 py-8 text-center text-rose-600">Gagal mengambil data Guests dari Google Sheet.</td></tr>`;
       }
     }
 
@@ -474,8 +502,7 @@
         notes: document.getElementById("guestNotes").value.trim()
       };
       try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
-        await res.json();
+        await apiPost("Guests", payload);
         resetForm();
         await fetchGuests();
       } catch {
@@ -491,7 +518,7 @@
       if (!confirm(`Hapus "${name}" dari daftar tamu?`)) return;
       setSyncStatus("Menghapus...", "loading");
       try {
-        await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "delete", id: String(id) }) });
+        await apiPost("Guests", { action: "delete", id: String(id) });
         await fetchGuests();
       } catch {
         alert("Gagal menghapus data.");
@@ -585,15 +612,69 @@
       }).join("");
     }
 
-    document.getElementById("taskForm").addEventListener("submit", (e) => {
+    // Tasks
+    async function fetchTasks() {
+      setSyncStatus("Memuat Tasks...", "loading");
+      try {
+        const rows = await apiGet("Tasks");
+        tasks = rows.map(r => ({
+          id: String(r.id),
+          title: String(r.title || ""),
+          lokasi: String(r.lokasi || "Subang"),
+          done: r.done === true || String(r.done).toLowerCase() === "true"
+        }));
+        loaded.tasks = true;
+        safeWrite(STORAGE_KEYS.tasks, tasks);
+        setSyncStatus("Tersinkron", "ok");
+      } catch {
+        setSyncStatus("Mode Lokal", "error");
+      }
+      renderTasks();
+    }
+
+    document.getElementById("taskForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      tasks.unshift({ id: Date.now(), title: document.getElementById("taskTitle").value.trim(), lokasi: document.getElementById("taskLokasi").value, done: false });
+      const item = {
+        id: String(Date.now()),
+        title: document.getElementById("taskTitle").value.trim(),
+        lokasi: document.getElementById("taskLokasi").value,
+        done: false
+      };
+      tasks.unshift(item);
       safeWrite(STORAGE_KEYS.tasks, tasks);
       e.target.reset();
       renderTasks();
+      try {
+        setSyncStatus("Menyimpan...", "loading");
+        await apiPost("Tasks", { action: "upsert", ...item });
+        setSyncStatus("Tersinkron", "ok");
+      } catch { setSyncStatus("Gagal simpan", "error"); }
     });
-    function toggleTask(id) { tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t); safeWrite(STORAGE_KEYS.tasks, tasks); renderTasks(); }
-    function deleteTask(id) { tasks = tasks.filter(t => t.id !== id); safeWrite(STORAGE_KEYS.tasks, tasks); renderTasks(); }
+
+    async function toggleTask(id) {
+      const target = tasks.find(t => String(t.id) === String(id));
+      if (!target) return;
+      target.done = !target.done;
+      safeWrite(STORAGE_KEYS.tasks, tasks);
+      renderTasks();
+      try {
+        setSyncStatus("Menyimpan...", "loading");
+        await apiPost("Tasks", { action: "upsert", ...target });
+        setSyncStatus("Tersinkron", "ok");
+      } catch { setSyncStatus("Gagal simpan", "error"); }
+    }
+
+    async function deleteTask(id) {
+      tasks = tasks.filter(t => String(t.id) !== String(id));
+      safeWrite(STORAGE_KEYS.tasks, tasks);
+      renderTasks();
+      try {
+        setSyncStatus("Menghapus...", "loading");
+        await apiPost("Tasks", { action: "delete", id: String(id) });
+        setSyncStatus("Tersinkron", "ok");
+      } catch { setSyncStatus("Gagal hapus", "error"); }
+    }
+
     function renderTasks() {
       const doneCount = tasks.filter(t => t.done).length;
       document.getElementById("badgeTasks").textContent = `${doneCount}/${tasks.length}`;
@@ -601,30 +682,70 @@
       if (!tasks.length) { el.innerHTML = `<div class="p-8 text-center text-sm text-stone-400">Belum ada task.</div>`; return; }
       el.innerHTML = tasks.map(t => `<div class="p-4 flex items-center justify-between gap-3">
         <label class="flex items-center gap-3 cursor-pointer">
-          <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})" class="w-4 h-4 rounded" />
+          <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask('${escapeJs(t.id)}')" class="w-4 h-4 rounded" />
           <span class="${t.done ? "line-through text-stone-400" : "text-stone-900 font-medium"} text-sm">${escapeHtml(t.title)}</span>
           <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">${escapeHtml(t.lokasi)}</span>
         </label>
-        <button type="button" onclick="deleteTask(${t.id})" class="text-xs text-rose-600 hover:underline">Hapus</button>
+        <button type="button" onclick="deleteTask('${escapeJs(t.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>
       </div>`).join("");
     }
 
-    document.getElementById("vendorForm").addEventListener("submit", (e) => {
+    // Vendors
+    async function fetchVendors() {
+      setSyncStatus("Memuat Vendors...", "loading");
+      try {
+        const rows = await apiGet("Vendors");
+        vendors = rows.map(r => ({
+          id: String(r.id),
+          name: String(r.name || ""),
+          category: String(r.category || ""),
+          lokasi: String(r.lokasi || "Subang"),
+          status: String(r.status || "Survey"),
+          phone: String(r.phone || ""),
+          notes: String(r.notes || "")
+        }));
+        loaded.vendors = true;
+        safeWrite(STORAGE_KEYS.vendors, vendors);
+        setSyncStatus("Tersinkron", "ok");
+      } catch {
+        setSyncStatus("Mode Lokal", "error");
+      }
+      renderVendors();
+    }
+
+    document.getElementById("vendorForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      vendors.unshift({
-        id: Date.now(),
+      const item = {
+        id: String(Date.now()),
         name: document.getElementById("vendorName").value.trim(),
         category: document.getElementById("vendorCategory").value.trim(),
         lokasi: document.getElementById("vendorLokasi").value,
         status: document.getElementById("vendorStatus").value,
         phone: document.getElementById("vendorPhone").value.trim(),
         notes: document.getElementById("vendorNotes").value.trim()
-      });
+      };
+      vendors.unshift(item);
       safeWrite(STORAGE_KEYS.vendors, vendors);
       e.target.reset();
       renderVendors();
+      try {
+        setSyncStatus("Menyimpan...", "loading");
+        await apiPost("Vendors", { action: "upsert", ...item });
+        setSyncStatus("Tersinkron", "ok");
+      } catch { setSyncStatus("Gagal simpan", "error"); }
     });
-    function deleteVendor(id) { vendors = vendors.filter(v => v.id !== id); safeWrite(STORAGE_KEYS.vendors, vendors); renderVendors(); }
+
+    async function deleteVendor(id) {
+      vendors = vendors.filter(v => String(v.id) !== String(id));
+      safeWrite(STORAGE_KEYS.vendors, vendors);
+      renderVendors();
+      try {
+        setSyncStatus("Menghapus...", "loading");
+        await apiPost("Vendors", { action: "delete", id: String(id) });
+        setSyncStatus("Tersinkron", "ok");
+      } catch { setSyncStatus("Gagal hapus", "error"); }
+    }
+
     function renderVendors() {
       document.getElementById("badgeVendors").textContent = vendors.length;
       const tbody = document.getElementById("vendorTableBody");
@@ -635,58 +756,56 @@
         <td class="px-4 py-3">${escapeHtml(v.lokasi)}</td>
         <td class="px-4 py-3"><span class="px-2 py-0.5 text-xs rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(v.status)}</span></td>
         <td class="px-4 py-3 text-xs text-stone-600">${escapeHtml(v.notes || "-")}</td>
-        <td class="px-4 py-3 text-right"><button type="button" onclick="deleteVendor(${v.id})" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
+        <td class="px-4 py-3 text-right"><button type="button" onclick="deleteVendor('${escapeJs(v.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
       </tr>`).join("");
     }
 
-    document.getElementById("budgetForm").addEventListener("submit", (e) => {
+    // Budget
+    async function fetchBudget() {
+      setSyncStatus("Memuat Budget...", "loading");
+      try {
+        const rows = await apiGet("Budget");
+        budgetItems = rows.map(r => ({
+          id: String(r.id),
+          name: String(r.name || ""),
+          est: Number(r.est) || 0,
+          paid: Number(r.paid) || 0
+        }));
+        loaded.budget = true;
+        safeWrite(STORAGE_KEYS.budget, budgetItems);
+        setSyncStatus("Tersinkron", "ok");
+      } catch {
+        setSyncStatus("Mode Lokal", "error");
+      }
+      renderBudget();
+    }
+
+    document.getElementById("budgetForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      budgetItems.unshift({
-        id: Date.now(),
+      const item = {
+        id: String(Date.now()),
         name: document.getElementById("budgetName").value.trim(),
         est: Number(document.getElementById("budgetEstInput").value) || 0,
         paid: Number(document.getElementById("budgetPaidInput").value) || 0
-      });
+      };
+      budgetItems.unshift(item);
       safeWrite(STORAGE_KEYS.budget, budgetItems);
       e.target.reset();
       document.getElementById("budgetPaidInput").value = 0;
       renderBudget();
+      try {
+        setSyncStatus("Menyimpan...", "loading");
+        await apiPost("Budget", { action: "upsert", ...item });
+        setSyncStatus("Tersinkron", "ok");
+      } catch { setSyncStatus("Gagal simpan", "error"); }
     });
-    function deleteBudget(id) { budgetItems = budgetItems.filter(b => b.id !== id); safeWrite(STORAGE_KEYS.budget, budgetItems); renderBudget(); }
-    function renderBudget() {
-      const est = budgetItems.reduce((s, b) => s + (Number(b.est) || 0), 0);
-      const paid = budgetItems.reduce((s, b) => s + (Number(b.paid) || 0), 0);
-      document.getElementById("budgetEst").textContent = formatRp(est);
-      document.getElementById("budgetPaid").textContent = formatRp(paid);
-      document.getElementById("budgetRem").textContent = formatRp(est - paid);
-      document.getElementById("badgeBudget").textContent = formatRp(est);
-      const tbody = document.getElementById("budgetTableBody");
-      if (!budgetItems.length) { tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-stone-400">Belum ada pos budget.</td></tr>`; return; }
-      tbody.innerHTML = budgetItems.map(b => `<tr class="hover:bg-stone-50">
-        <td class="px-4 py-3 font-medium">${escapeHtml(b.name)}</td>
-        <td class="px-4 py-3 text-right">${formatRp(b.est)}</td>
-        <td class="px-4 py-3 text-right text-amber-700 font-medium">${formatRp(b.paid)}</td>
-        <td class="px-4 py-3 text-right"><button type="button" onclick="deleteBudget(${b.id})" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
-      </tr>`).join("");
-    }
 
-    function exportCSV() {
-      const headers = ["id", "name", "phone", "category", "lokasi", "pax", "rsvp_status", "notes"];
-      const rows = guests.map(g => headers.map(h => `"${String(g[h] ?? "").replace(/"/g, '""')}"`).join(","));
-      const csv = [headers.join(","), ...rows].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = "daftar-tamu-wedding.csv"; a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function escapeHtml(str) { return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
-    function escapeJs(str) { return String(str ?? "").replace(/['"\\]/g, "\\$&"); }
-
-    renderTasks();
-    renderVendors();
-    renderBudget();
-  </script>
-</body>
-</html>
+    async function deleteBudget(id) {
+      budgetItems = budgetItems.filter(b => String(b.id) !== String(id));
+      safeWrite(STORAGE_KEYS.budget, budgetItems);
+      renderBudget();
+      try {
+        setSyncStatus("Menghapus...", "loading");
+        await apiPost("Budget", { action: "delete", id: String(id) });
+        setSyncStatus("Tersinkron", "ok");
+      } catch { setSyncStatus("Gagal hapus", "
