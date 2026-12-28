@@ -22,74 +22,82 @@
   <!-- Header -->
   <header class="bg-white border-b border-stone-200 sticky top-0 z-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div>
+      <button type="button" onclick="goHome()" class="text-left">
         <h1 class="font-serif-title text-2xl sm:text-3xl font-semibold text-stone-900">Wedding Planner G&F</h1>
-        <p class="text-xs sm:text-sm text-stone-500">List Tamu (Google Sheets) • Task, Vendor & Budget</p>
-      </div>
+        <p class="text-xs sm:text-sm text-stone-500">Pilih menu untuk membuka halaman</p>
+      </button>
       <div class="flex items-center gap-2">
         <span id="syncStatus" class="text-xs font-medium px-3 py-1.5 rounded-full bg-stone-100 text-stone-600">
-          Menghubungkan...
+          Siap
         </span>
-        <button onclick="fetchGuests()" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 transition">
+        <button id="refreshBtn" type="button" onclick="fetchGuests()" class="hidden text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 transition">
           Refresh
         </button>
-        <button onclick="exportCSV()" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-stone-900 text-white hover:bg-stone-800 transition">
+        <button id="exportBtn" type="button" onclick="exportCSV()" class="hidden text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-stone-900 text-white hover:bg-stone-800 transition">
           Export CSV
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 mt-6 space-y-6 flex-1">
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 mt-8 space-y-6 flex-1">
 
-    <!-- 4 Button Menu Utama (Sebelum List Tamu) -->
-    <section aria-label="Menu Utama">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+    <!-- HALAMAN AWAL: 4 BUTTON MENU SAJA -->
+    <section id="home-menu" aria-label="Menu Utama" class="py-2">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
         <button id="menu-guests" type="button" onclick="switchTab('guests')"
-          class="menu-btn text-left rounded-2xl p-4 border-2 border-stone-900 bg-stone-900 text-white shadow-sm transition hover:opacity-95">
+          class="text-left rounded-2xl p-6 border-2 border-stone-900 bg-white text-stone-900 shadow-sm transition hover:bg-stone-900 hover:text-white group">
           <div class="flex items-center justify-between">
-            <span class="text-xs uppercase tracking-wider opacity-75">Menu 01</span>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-white/15" id="badgeGuests">0</span>
+            <span class="text-xs uppercase tracking-wider text-stone-500 group-hover:text-stone-300 font-semibold">Menu 01</span>
+            <span id="badgeGuests" class="text-xs px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-800 group-hover:bg-white/15 group-hover:text-white">-</span>
           </div>
-          <div class="font-serif-title text-xl font-semibold mt-2">List Tamu</div>
-          <p class="text-xs opacity-80 mt-1">RSVP, lokasi & WhatsApp</p>
+          <div class="font-serif-title text-2xl font-semibold mt-3">List Tamu</div>
+          <p class="text-xs text-stone-500 group-hover:text-stone-300 mt-1">RSVP, lokasi & WhatsApp (Google Sheets)</p>
         </button>
 
         <button id="menu-tasks" type="button" onclick="switchTab('tasks')"
-          class="menu-btn text-left rounded-2xl p-4 border-2 border-sky-500/40 bg-sky-50 text-sky-950 shadow-sm transition hover:border-sky-500">
+          class="text-left rounded-2xl p-6 border-2 border-sky-500 bg-sky-50 text-sky-950 shadow-sm transition hover:bg-sky-700 hover:text-white group">
           <div class="flex items-center justify-between">
-            <span class="text-xs uppercase tracking-wider text-sky-700 font-medium">Menu 02</span>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-sky-200/80 text-sky-900" id="badgeTasks">0</span>
+            <span class="text-xs uppercase tracking-wider text-sky-700 group-hover:text-sky-100 font-semibold">Menu 02</span>
+            <span id="badgeTasks" class="text-xs px-2.5 py-0.5 rounded-full bg-sky-200 text-sky-950 group-hover:bg-white/15 group-hover:text-white">0/0</span>
           </div>
-          <div class="font-serif-title text-xl font-semibold mt-2">List Task</div>
-          <p class="text-xs text-sky-800/80 mt-1">Checklist persiapan acara</p>
+          <div class="font-serif-title text-2xl font-semibold mt-3">List Task</div>
+          <p class="text-xs text-sky-800 group-hover:text-sky-100 mt-1">Checklist persiapan acara</p>
         </button>
 
         <button id="menu-vendors" type="button" onclick="switchTab('vendors')"
-          class="menu-btn text-left rounded-2xl p-4 border-2 border-emerald-500/40 bg-emerald-50 text-emerald-950 shadow-sm transition hover:border-emerald-500">
+          class="text-left rounded-2xl p-6 border-2 border-emerald-500 bg-emerald-50 text-emerald-950 shadow-sm transition hover:bg-emerald-700 hover:text-white group">
           <div class="flex items-center justify-between">
-            <span class="text-xs uppercase tracking-wider text-emerald-700 font-medium">Menu 03</span>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900" id="badgeVendors">0</span>
+            <span class="text-xs uppercase tracking-wider text-emerald-700 group-hover:text-emerald-100 font-semibold">Menu 03</span>
+            <span id="badgeVendors" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950 group-hover:bg-white/15 group-hover:text-white">0</span>
           </div>
-          <div class="font-serif-title text-xl font-semibold mt-2">List Vendor</div>
-          <p class="text-xs text-emerald-800/80 mt-1">Kontrak, DP & PIC vendor</p>
+          <div class="font-serif-title text-2xl font-semibold mt-3">List Vendor</div>
+          <p class="text-xs text-emerald-800 group-hover:text-emerald-100 mt-1">Kontrak, DP & PIC vendor</p>
         </button>
 
         <button id="menu-budget" type="button" onclick="switchTab('budget')"
-          class="menu-btn text-left rounded-2xl p-4 border-2 border-amber-500/40 bg-amber-50 text-amber-950 shadow-sm transition hover:border-amber-500">
+          class="text-left rounded-2xl p-6 border-2 border-amber-500 bg-amber-50 text-amber-950 shadow-sm transition hover:bg-amber-700 hover:text-white group">
           <div class="flex items-center justify-between">
-            <span class="text-xs uppercase tracking-wider text-amber-700 font-medium">Menu 04</span>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900" id="badgeBudget">Rp 0</span>
+            <span class="text-xs uppercase tracking-wider text-amber-700 group-hover:text-amber-100 font-semibold">Menu 04</span>
+            <span id="badgeBudget" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 group-hover:bg-white/15 group-hover:text-white">Rp 0</span>
           </div>
-          <div class="font-serif-title text-xl font-semibold mt-2">Budget</div>
-          <p class="text-xs text-amber-800/80 mt-1">Estimasi, aktual & sisa</p>
+          <div class="font-serif-title text-2xl font-semibold mt-3">Budget</div>
+          <p class="text-xs text-amber-800 group-hover:text-amber-100 mt-1">Estimasi, aktual & sisa</p>
         </button>
       </div>
     </section>
 
+    <!-- Bar Kembali ke Menu (muncul saat di dalam salah satu tab) -->
+    <div id="subnav-bar" class="hidden flex items-center justify-between">
+      <button type="button" onclick="goHome()"
+        class="text-sm font-medium px-4 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 transition">
+        ← Kembali ke Menu
+      </button>
+      <span id="activeMenuLabel" class="text-xs font-semibold uppercase tracking-wider text-stone-500"></span>
+    </div>
+
     <!-- ================= TAB 1: LIST TAMU ================= -->
-    <div id="tab-guests" class="tab-panel space-y-6">
-      <!-- Statistik -->
+    <div id="tab-guests" class="tab-panel hidden space-y-6">
       <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
           <p class="text-xs text-stone-500 font-medium">Total Undangan</p>
@@ -109,11 +117,10 @@
         </div>
       </section>
 
-      <!-- Form Tambah / Edit Tamu -->
       <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
         <div class="flex items-center justify-between mb-4">
           <h2 id="formTitle" class="font-serif-title text-lg font-semibold text-stone-900">Tambah Tamu Undangan</h2>
-          <button id="cancelEditBtn" onclick="resetForm()" class="hidden text-xs text-stone-500 hover:text-stone-800 underline">
+          <button id="cancelEditBtn" type="button" onclick="resetForm()" class="hidden text-xs text-stone-500 hover:text-stone-800 underline">
             Batal Edit
           </button>
         </div>
@@ -179,14 +186,12 @@
         </form>
       </section>
 
-      <!-- Filter & Daftar Tamu -->
       <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
         <div class="p-4 border-b border-stone-200 flex flex-col sm:flex-row flex-wrap gap-3 justify-between">
           <input id="searchInput" type="text" oninput="renderTable()" placeholder="Cari nama, WA, lokasi, atau catatan..."
             class="w-full sm:w-64 px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
           <div class="flex flex-wrap gap-2">
-            <select id="filterCategory" onchange="renderTable()"
-              class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            <select id="filterCategory" onchange="renderTable()" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
               <option value="all">Semua Kategori</option>
               <option value="Keluarga Pria">Keluarga Pria</option>
               <option value="Keluarga Wanita">Keluarga Wanita</option>
@@ -196,15 +201,13 @@
               <option value="VIP">VIP</option>
               <option value="Umum">Umum</option>
             </select>
-            <select id="filterLokasi" onchange="renderTable()"
-              class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            <select id="filterLokasi" onchange="renderTable()" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
               <option value="all">Semua Lokasi</option>
               <option value="Subang">Subang</option>
               <option value="Jember">Jember</option>
               <option value="Subang/Jember">Subang/Jember</option>
             </select>
-            <select id="filterStatus" onchange="renderTable()"
-              class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            <select id="filterStatus" onchange="renderTable()" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
               <option value="all">Semua Status</option>
               <option value="pending">Pending</option>
               <option value="confirmed">Hadir</option>
@@ -255,7 +258,6 @@
           </div>
         </form>
       </section>
-
       <section class="bg-white border border-stone-200 rounded-xl shadow-sm divide-y divide-stone-100" id="taskList"></section>
     </div>
 
@@ -359,386 +361,4 @@
   </footer>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbxf73DxlGQM1E2kJWMYf-MR4GQG48EFA_XG5Mx3gcIAqPcweJir9keubljpuZEyF5E/exec";
-
-    const STORAGE_KEYS = {
-      tasks: "wgf_tasks_v1",
-      vendors: "wgf_vendors_v1",
-      budget: "wgf_budget_v1"
-    };
-
-    let guests = [];
-    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEYS.tasks) || "[]");
-    let vendors = JSON.parse(localStorage.getItem(STORAGE_KEYS.vendors) || "[]");
-    let budgetItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.budget) || "[]");
-
-    function switchTab(tab) {
-      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
-      document.getElementById(`tab-${tab}`).classList.remove("hidden");
-
-      const styles = {
-        guests: "border-stone-900 bg-stone-900 text-white",
-        tasks: "border-sky-700 bg-sky-700 text-white",
-        vendors: "border-emerald-700 bg-emerald-700 text-white",
-        budget: "border-amber-700 bg-amber-700 text-white"
-      };
-      const inactive = {
-        guests: "border-stone-300 bg-white text-stone-900",
-        tasks: "border-sky-500/40 bg-sky-50 text-sky-950",
-        vendors: "border-emerald-500/40 bg-emerald-50 text-emerald-950",
-        budget: "border-amber-500/40 bg-amber-50 text-amber-950"
-      };
-
-      ["guests", "tasks", "vendors", "budget"].forEach(key => {
-        const btn = document.getElementById(`menu-${key}`);
-        btn.className = `menu-btn text-left rounded-2xl p-4 border-2 shadow-sm transition hover:opacity-95 ${key === tab ? styles[key] : inactive[key]}`;
-      });
-    }
-
-    function formatRp(n) {
-      return "Rp " + (Number(n) || 0).toLocaleString("id-ID");
-    }
-
-    function setSyncStatus(text, type = "neutral") {
-      const el = document.getElementById("syncStatus");
-      el.textContent = text;
-      el.className = "text-xs font-medium px-3 py-1.5 rounded-full ";
-      if (type === "ok") el.className += "bg-emerald-50 text-emerald-700 border border-emerald-200";
-      else if (type === "error") el.className += "bg-rose-50 text-rose-700 border border-rose-200";
-      else if (type === "loading") el.className += "bg-amber-50 text-amber-700 border border-amber-200";
-      else el.className += "bg-stone-100 text-stone-600";
-    }
-
-    async function fetchGuests() {
-      setSyncStatus("Memuat...", "loading");
-      try {
-        const res = await fetch(API_URL, { method: "GET" });
-        const json = await res.json();
-        guests = Array.isArray(json.data) ? json.data : [];
-        setSyncStatus("Tersinkron", "ok");
-        renderTable();
-      } catch (err) {
-        console.error(err);
-        setSyncStatus("Gagal memuat", "error");
-        document.getElementById("badgeGuests").textContent = "0";
-        document.getElementById("guestTableBody").innerHTML = `
-          <tr>
-            <td colspan="7" class="px-4 py-8 text-center text-rose-600">
-              Gagal mengambil data dari Google Sheet. Pastikan Apps Script sudah di-deploy sebagai Web App (Who has access: Anyone).
-            </td>
-          </tr>`;
-      }
-    }
-
-    document.getElementById("guestForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const submitBtn = document.getElementById("submitBtn");
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Menyimpan...";
-      setSyncStatus("Menyimpan...", "loading");
-
-      const id = document.getElementById("guestId").value || String(Date.now());
-      const payload = {
-        action: "upsert",
-        id,
-        name: document.getElementById("guestName").value.trim(),
-        phone: document.getElementById("guestPhone").value.trim(),
-        category: document.getElementById("guestCategory").value,
-        lokasi: document.getElementById("guestLokasi").value,
-        pax: Number(document.getElementById("guestPax").value) || 1,
-        rsvp_status: document.getElementById("guestStatus").value,
-        notes: document.getElementById("guestNotes").value.trim()
-      };
-
-      try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
-        await res.json();
-        resetForm();
-        await fetchGuests();
-      } catch (err) {
-        console.error(err);
-        alert("Gagal menyimpan ke Google Sheet. Coba lagi.");
-        setSyncStatus("Gagal simpan", "error");
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Simpan ke Google Sheet";
-      }
-    });
-
-    async function deleteGuest(id, name) {
-      if (!confirm(`Hapus "${name}" dari daftar tamu?`)) return;
-      setSyncStatus("Menghapus...", "loading");
-      try {
-        await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "delete", id: String(id) }) });
-        await fetchGuests();
-      } catch (err) {
-        console.error(err);
-        alert("Gagal menghapus data.");
-        setSyncStatus("Gagal hapus", "error");
-      }
-    }
-
-    function editGuest(id) {
-      const g = guests.find(item => String(item.id) === String(id));
-      if (!g) return;
-      switchTab("guests");
-      document.getElementById("guestId").value = g.id;
-      document.getElementById("guestName").value = g.name || "";
-      document.getElementById("guestPhone").value = g.phone || "";
-      document.getElementById("guestCategory").value = g.category || "Umum";
-      document.getElementById("guestLokasi").value = g.lokasi || "Subang";
-      document.getElementById("guestPax").value = Number(g.pax) || 1;
-      document.getElementById("guestStatus").value = g.rsvp_status || "pending";
-      document.getElementById("guestNotes").value = g.notes || "";
-      document.getElementById("formTitle").textContent = "Edit Tamu Undangan";
-      document.getElementById("submitBtn").textContent = "Update ke Google Sheet";
-      document.getElementById("cancelEditBtn").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function resetForm() {
-      document.getElementById("guestForm").reset();
-      document.getElementById("guestId").value = "";
-      document.getElementById("guestPax").value = 1;
-      document.getElementById("formTitle").textContent = "Tambah Tamu Undangan";
-      document.getElementById("submitBtn").textContent = "Simpan ke Google Sheet";
-      document.getElementById("cancelEditBtn").classList.add("hidden");
-    }
-
-    function formatWALink(phone, name) {
-      if (!phone) return null;
-      let clean = String(phone).replace(/[^0-9]/g, "");
-      if (clean.startsWith("0")) clean = "62" + clean.slice(1);
-      const msg = encodeURIComponent(`Halo ${name}, kami mengundang Anda untuk hadir di acara pernikahan kami. Mohon konfirmasi kehadirannya ya. Terima kasih!`);
-      return `https://wa.me/${clean}?text=${msg}`;
-    }
-
-    function badgeStatus(status) {
-      if (status === "confirmed") return `<span class="px-2.5 py-1 text-xs font-medium rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Hadir</span>`;
-      if (status === "declined") return `<span class="px-2.5 py-1 text-xs font-medium rounded-full bg-rose-50 text-rose-700 border border-rose-200">Tidak Hadir</span>`;
-      return `<span class="px-2.5 py-1 text-xs font-medium rounded-full bg-amber-50 text-amber-700 border border-amber-200">Pending</span>`;
-    }
-
-    function renderStats() {
-      const total = guests.length;
-      const totalPax = guests.reduce((sum, g) => sum + (Number(g.pax) || 1), 0);
-      const confirmedPax = guests.filter(g => g.rsvp_status === "confirmed").reduce((sum, g) => sum + (Number(g.pax) || 1), 0);
-      const pending = guests.filter(g => g.rsvp_status === "pending" || !g.rsvp_status).length;
-
-      document.getElementById("statTotal").textContent = total;
-      document.getElementById("statPax").textContent = totalPax;
-      document.getElementById("statConfirmed").textContent = confirmedPax;
-      document.getElementById("statPending").textContent = pending;
-      document.getElementById("badgeGuests").textContent = total;
-    }
-
-    function renderTable() {
-      renderStats();
-      const q = document.getElementById("searchInput").value.toLowerCase();
-      const cat = document.getElementById("filterCategory").value;
-      const lok = document.getElementById("filterLokasi").value;
-      const st = document.getElementById("filterStatus").value;
-
-      const filtered = guests.filter(g => {
-        const matchQ =
-          String(g.name || "").toLowerCase().includes(q) ||
-          String(g.phone || "").toLowerCase().includes(q) ||
-          String(g.lokasi || "").toLowerCase().includes(q) ||
-          String(g.notes || "").toLowerCase().includes(q);
-        const matchCat = cat === "all" || g.category === cat;
-        const matchLok = lok === "all" || g.lokasi === lok;
-        const matchSt = st === "all" || (g.rsvp_status || "pending") === st;
-        return matchQ && matchCat && matchLok && matchSt;
-      });
-
-      const tbody = document.getElementById("guestTableBody");
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-10 text-center text-stone-400">Belum ada data tamu yang cocok.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(g => {
-        const wa = formatWALink(g.phone, g.name);
-        return `
-          <tr class="hover:bg-stone-50 transition">
-            <td class="px-4 py-3">
-              <div class="font-semibold text-stone-900">${escapeHtml(g.name)}</div>
-              <div class="text-xs text-stone-500">${escapeHtml(g.phone || "-")}</div>
-            </td>
-            <td class="px-4 py-3 text-stone-700">${escapeHtml(g.category || "Umum")}</td>
-            <td class="px-4 py-3 text-stone-700 whitespace-nowrap">${escapeHtml(g.lokasi || "-")}</td>
-            <td class="px-4 py-3 text-center font-medium">${Number(g.pax) || 1}</td>
-            <td class="px-4 py-3">${badgeStatus(g.rsvp_status)}</td>
-            <td class="px-4 py-3 text-stone-600 text-xs">${escapeHtml(g.notes || "-")}</td>
-            <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
-              ${wa ? `<a href="${wa}" target="_blank" class="text-xs font-medium text-emerald-700 hover:underline">WA</a>` : ""}
-              <button onclick="editGuest('${escapeJs(g.id)}')" class="text-xs font-medium text-stone-700 hover:underline">Edit</button>
-              <button onclick="deleteGuest('${escapeJs(g.id)}', '${escapeJs(g.name)}')" class="text-xs font-medium text-rose-600 hover:underline">Hapus</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    // Tasks
-    document.getElementById("taskForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      tasks.unshift({
-        id: Date.now(),
-        title: document.getElementById("taskTitle").value.trim(),
-        lokasi: document.getElementById("taskLokasi").value,
-        done: false
-      });
-      localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks));
-      e.target.reset();
-      renderTasks();
-    });
-
-    function toggleTask(id) {
-      tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
-      localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks));
-      renderTasks();
-    }
-
-    function deleteTask(id) {
-      tasks = tasks.filter(t => t.id !== id);
-      localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks));
-      renderTasks();
-    }
-
-    function renderTasks() {
-      const doneCount = tasks.filter(t => t.done).length;
-      document.getElementById("badgeTasks").textContent = `${doneCount}/${tasks.length}`;
-      const el = document.getElementById("taskList");
-      if (!tasks.length) {
-        el.innerHTML = `<div class="p-8 text-center text-sm text-stone-400">Belum ada task. Tambahkan persiapan pernikahan di atas.</div>`;
-        return;
-      }
-      el.innerHTML = tasks.map(t => `
-        <div class="p-4 flex items-center justify-between gap-3">
-          <label class="flex items-center gap-3 cursor-pointer">
-            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})" class="w-4 h-4 rounded" />
-            <span class="${t.done ? "line-through text-stone-400" : "text-stone-900 font-medium"} text-sm">${escapeHtml(t.title)}</span>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">${escapeHtml(t.lokasi)}</span>
-          </label>
-          <button onclick="deleteTask(${t.id})" class="text-xs text-rose-600 hover:underline">Hapus</button>
-        </div>
-      `).join("");
-    }
-
-    // Vendors
-    document.getElementById("vendorForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      vendors.unshift({
-        id: Date.now(),
-        name: document.getElementById("vendorName").value.trim(),
-        category: document.getElementById("vendorCategory").value.trim(),
-        lokasi: document.getElementById("vendorLokasi").value,
-        status: document.getElementById("vendorStatus").value,
-        phone: document.getElementById("vendorPhone").value.trim(),
-        notes: document.getElementById("vendorNotes").value.trim()
-      });
-      localStorage.setItem(STORAGE_KEYS.vendors, JSON.stringify(vendors));
-      e.target.reset();
-      renderVendors();
-    });
-
-    function deleteVendor(id) {
-      vendors = vendors.filter(v => v.id !== id);
-      localStorage.setItem(STORAGE_KEYS.vendors, JSON.stringify(vendors));
-      renderVendors();
-    }
-
-    function renderVendors() {
-      document.getElementById("badgeVendors").textContent = vendors.length;
-      const tbody = document.getElementById("vendorTableBody");
-      if (!vendors.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-stone-400">Belum ada data vendor.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = vendors.map(v => `
-        <tr class="hover:bg-stone-50">
-          <td class="px-4 py-3 font-semibold">${escapeHtml(v.name)}<div class="text-xs text-stone-500">${escapeHtml(v.phone || "-")}</div></td>
-          <td class="px-4 py-3">${escapeHtml(v.category)}</td>
-          <td class="px-4 py-3">${escapeHtml(v.lokasi)}</td>
-          <td class="px-4 py-3"><span class="px-2 py-0.5 text-xs rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(v.status)}</span></td>
-          <td class="px-4 py-3 text-xs text-stone-600">${escapeHtml(v.notes || "-")}</td>
-          <td class="px-4 py-3 text-right"><button onclick="deleteVendor(${v.id})" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
-        </tr>
-      `).join("");
-    }
-
-    // Budget
-    document.getElementById("budgetForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      budgetItems.unshift({
-        id: Date.now(),
-        name: document.getElementById("budgetName").value.trim(),
-        est: Number(document.getElementById("budgetEstInput").value) || 0,
-        paid: Number(document.getElementById("budgetPaidInput").value) || 0
-      });
-      localStorage.setItem(STORAGE_KEYS.budget, JSON.stringify(budgetItems));
-      e.target.reset();
-      document.getElementById("budgetPaidInput").value = 0;
-      renderBudget();
-    });
-
-    function deleteBudget(id) {
-      budgetItems = budgetItems.filter(b => b.id !== id);
-      localStorage.setItem(STORAGE_KEYS.budget, JSON.stringify(budgetItems));
-      renderBudget();
-    }
-
-    function renderBudget() {
-      const est = budgetItems.reduce((s, b) => s + (Number(b.est) || 0), 0);
-      const paid = budgetItems.reduce((s, b) => s + (Number(b.paid) || 0), 0);
-      document.getElementById("budgetEst").textContent = formatRp(est);
-      document.getElementById("budgetPaid").textContent = formatRp(paid);
-      document.getElementById("budgetRem").textContent = formatRp(est - paid);
-      document.getElementById("badgeBudget").textContent = formatRp(est);
-
-      const tbody = document.getElementById("budgetTableBody");
-      if (!budgetItems.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-stone-400">Belum ada pos budget.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = budgetItems.map(b => `
-        <tr class="hover:bg-stone-50">
-          <td class="px-4 py-3 font-medium">${escapeHtml(b.name)}</td>
-          <td class="px-4 py-3 text-right">${formatRp(b.est)}</td>
-          <td class="px-4 py-3 text-right text-amber-700 font-medium">${formatRp(b.paid)}</td>
-          <td class="px-4 py-3 text-right"><button onclick="deleteBudget(${b.id})" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
-        </tr>
-      `).join("");
-    }
-
-    function exportCSV() {
-      const headers = ["id", "name", "phone", "category", "lokasi", "pax", "rsvp_status", "notes"];
-      const rows = guests.map(g => headers.map(h => `"${String(g[h] ?? "").replace(/"/g, '""')}"`).join(","));
-      const csv = [headers.join(","), ...rows].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "daftar-tamu-wedding.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    function escapeJs(str) {
-      return String(str ?? "").replace(/['"\\]/g, "\\$&");
-    }
-
-    renderTasks();
-    renderVendors();
-    renderBudget();
-    fetchGuests();
-  </script>
-</body>
-</html>
+    const API_URL = "
