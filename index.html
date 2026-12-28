@@ -17,14 +17,14 @@
     }
   </style>
 </head>
-<body class="min-h-screen pb-16">
+<body class="min-h-screen flex flex-col">
 
   <!-- Header -->
   <header class="bg-white border-b border-stone-200 sticky top-0 z-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="font-serif-title text-2xl sm:text-3xl font-semibold text-stone-900">Wedding Planner G&F</h1>
-        <p class="text-xs sm:text-sm text-stone-500">Terhubung langsung ke Google Sheets</p>
+        <p class="text-xs sm:text-sm text-stone-500">List Tamu (Google Sheets) • Task, Vendor & Budget</p>
       </div>
       <div class="flex items-center gap-2">
         <span id="syncStatus" class="text-xs font-medium px-3 py-1.5 rounded-full bg-stone-100 text-stone-600">
@@ -40,160 +40,364 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 mt-6 space-y-6">
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 mt-6 space-y-6 flex-1">
 
-    <!-- Statistik -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-        <p class="text-xs text-stone-500 font-medium">Total Undangan</p>
-        <p id="statTotal" class="text-2xl font-bold text-stone-900 mt-1">0</p>
-      </div>
-      <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-        <p class="text-xs text-stone-500 font-medium">Total Pax</p>
-        <p id="statPax" class="text-2xl font-bold text-stone-900 mt-1">0</p>
-      </div>
-      <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-        <p class="text-xs text-emerald-700 font-medium">Hadir (Pax)</p>
-        <p id="statConfirmed" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
-      </div>
-      <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-        <p class="text-xs text-amber-700 font-medium">Pending</p>
-        <p id="statPending" class="text-2xl font-bold text-amber-700 mt-1">0</p>
-      </div>
-    </section>
+    <!-- 4 Button Menu Utama (Sebelum List Tamu) -->
+    <section aria-label="Menu Utama">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <button id="menu-guests" type="button" onclick="switchTab('guests')"
+          class="menu-btn text-left rounded-2xl p-4 border-2 border-stone-900 bg-stone-900 text-white shadow-sm transition hover:opacity-95">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider opacity-75">Menu 01</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-white/15" id="badgeGuests">0</span>
+          </div>
+          <div class="font-serif-title text-xl font-semibold mt-2">List Tamu</div>
+          <p class="text-xs opacity-80 mt-1">RSVP, lokasi & WhatsApp</p>
+        </button>
 
-    <!-- Form Tambah / Edit Tamu -->
-    <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
-      <div class="flex items-center justify-between mb-4">
-        <h2 id="formTitle" class="font-serif-title text-lg font-semibold text-stone-900">Tambah Tamu Undangan</h2>
-        <button id="cancelEditBtn" onclick="resetForm()" class="hidden text-xs text-stone-500 hover:text-stone-800 underline">
-          Batal Edit
+        <button id="menu-tasks" type="button" onclick="switchTab('tasks')"
+          class="menu-btn text-left rounded-2xl p-4 border-2 border-sky-500/40 bg-sky-50 text-sky-950 shadow-sm transition hover:border-sky-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-sky-700 font-medium">Menu 02</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-sky-200/80 text-sky-900" id="badgeTasks">0</span>
+          </div>
+          <div class="font-serif-title text-xl font-semibold mt-2">List Task</div>
+          <p class="text-xs text-sky-800/80 mt-1">Checklist persiapan acara</p>
+        </button>
+
+        <button id="menu-vendors" type="button" onclick="switchTab('vendors')"
+          class="menu-btn text-left rounded-2xl p-4 border-2 border-emerald-500/40 bg-emerald-50 text-emerald-950 shadow-sm transition hover:border-emerald-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-emerald-700 font-medium">Menu 03</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900" id="badgeVendors">0</span>
+          </div>
+          <div class="font-serif-title text-xl font-semibold mt-2">List Vendor</div>
+          <p class="text-xs text-emerald-800/80 mt-1">Kontrak, DP & PIC vendor</p>
+        </button>
+
+        <button id="menu-budget" type="button" onclick="switchTab('budget')"
+          class="menu-btn text-left rounded-2xl p-4 border-2 border-amber-500/40 bg-amber-50 text-amber-950 shadow-sm transition hover:border-amber-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-amber-700 font-medium">Menu 04</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900" id="badgeBudget">Rp 0</span>
+          </div>
+          <div class="font-serif-title text-xl font-semibold mt-2">Budget</div>
+          <p class="text-xs text-amber-800/80 mt-1">Estimasi, aktual & sisa</p>
         </button>
       </div>
-      <form id="guestForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        <input type="hidden" id="guestId" />
-        <div>
-          <label class="block text-xs font-medium text-stone-600 mb-1">Nama Tamu *</label>
-          <input id="guestName" type="text" required placeholder="Contoh: Budi Santoso"
-            class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-stone-600 mb-1">No. WhatsApp</label>
-          <input id="guestPhone" type="tel" placeholder="081234567890"
-            class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-stone-600 mb-1">Kategori</label>
-          <select id="guestCategory"
-            class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-stone-400">
-            <option value="Keluarga Pria">Keluarga Pria</option>
-            <option value="Keluarga Wanita">Keluarga Wanita</option>
-            <option value="Teman Pria">Teman Pria</option>
-            <option value="Teman Wanita">Teman Wanita</option>
-            <option value="Kantor">Kantor</option>
-            <option value="VIP">VIP</option>
-            <option value="Umum">Umum</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-stone-600 mb-1">Lokasi</label>
-          <select id="guestLokasi"
-            class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-stone-400">
-            <option value="Subang">Subang</option>
-            <option value="Jember">Jember</option>
-            <option value="Subang/Jember">Subang/Jember</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-stone-600 mb-1">Jumlah Orang (Pax)</label>
-          <input id="guestPax" type="number" min="1" value="1"
-            class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-stone-600 mb-1">Status RSVP</label>
-          <select id="guestStatus"
-            class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-stone-400">
-            <option value="pending">Pending</option>
-            <option value="confirmed">Hadir</option>
-            <option value="declined">Tidak Hadir</option>
-          </select>
-        </div>
-        <div class="sm:col-span-2 lg:col-span-3">
-          <label class="block text-xs font-medium text-stone-600 mb-1">Catatan</label>
-          <input id="guestNotes" type="text" placeholder="Meja 1 / alergi makanan"
-            class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
-        </div>
-        <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-1">
-          <button id="submitBtn" type="submit"
-            class="w-full sm:w-auto px-6 py-2.5 text-sm font-semibold rounded-lg bg-stone-900 text-white hover:bg-stone-800 transition disabled:opacity-50">
-            Simpan ke Google Sheet
-          </button>
-        </div>
-      </form>
     </section>
 
-    <!-- Filter & Daftar Tamu -->
-    <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
-      <div class="p-4 border-b border-stone-200 flex flex-col sm:flex-row flex-wrap gap-3 justify-between">
-        <input id="searchInput" type="text" oninput="renderTable()" placeholder="Cari nama, WA, lokasi, atau catatan..."
-          class="w-full sm:w-64 px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
-        <div class="flex flex-wrap gap-2">
-          <select id="filterCategory" onchange="renderTable()"
-            class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-            <option value="all">Semua Kategori</option>
-            <option value="Keluarga Pria">Keluarga Pria</option>
-            <option value="Keluarga Wanita">Keluarga Wanita</option>
-            <option value="Teman Pria">Teman Pria</option>
-            <option value="Teman Wanita">Teman Wanita</option>
-            <option value="Kantor">Kantor</option>
-            <option value="VIP">VIP</option>
-            <option value="Umum">Umum</option>
-          </select>
-          <select id="filterLokasi" onchange="renderTable()"
-            class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-            <option value="all">Semua Lokasi</option>
+    <!-- ================= TAB 1: LIST TAMU ================= -->
+    <div id="tab-guests" class="tab-panel space-y-6">
+      <!-- Statistik -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-stone-500 font-medium">Total Undangan</p>
+          <p id="statTotal" class="text-2xl font-bold text-stone-900 mt-1">0</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-stone-500 font-medium">Total Pax</p>
+          <p id="statPax" class="text-2xl font-bold text-stone-900 mt-1">0</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-emerald-700 font-medium">Hadir (Pax)</p>
+          <p id="statConfirmed" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-amber-700 font-medium">Pending</p>
+          <p id="statPending" class="text-2xl font-bold text-amber-700 mt-1">0</p>
+        </div>
+      </section>
+
+      <!-- Form Tambah / Edit Tamu -->
+      <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h2 id="formTitle" class="font-serif-title text-lg font-semibold text-stone-900">Tambah Tamu Undangan</h2>
+          <button id="cancelEditBtn" onclick="resetForm()" class="hidden text-xs text-stone-500 hover:text-stone-800 underline">
+            Batal Edit
+          </button>
+        </div>
+        <form id="guestForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <input type="hidden" id="guestId" />
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Nama Tamu *</label>
+            <input id="guestName" type="text" required placeholder="Contoh: Budi Santoso"
+              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">No. WhatsApp</label>
+            <input id="guestPhone" type="tel" placeholder="081234567890"
+              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Kategori</label>
+            <select id="guestCategory"
+              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-stone-400">
+              <option value="Keluarga Pria">Keluarga Pria</option>
+              <option value="Keluarga Wanita">Keluarga Wanita</option>
+              <option value="Teman Pria">Teman Pria</option>
+              <option value="Teman Wanita">Teman Wanita</option>
+              <option value="Kantor">Kantor</option>
+              <option value="VIP">VIP</option>
+              <option value="Umum">Umum</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Lokasi</label>
+            <select id="guestLokasi"
+              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-stone-400">
+              <option value="Subang">Subang</option>
+              <option value="Jember">Jember</option>
+              <option value="Subang/Jember">Subang/Jember</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Jumlah Orang (Pax)</label>
+            <input id="guestPax" type="number" min="1" value="1"
+              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Status RSVP</label>
+            <select id="guestStatus"
+              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-stone-400">
+              <option value="pending">Pending</option>
+              <option value="confirmed">Hadir</option>
+              <option value="declined">Tidak Hadir</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3">
+            <label class="block text-xs font-medium text-stone-600 mb-1">Catatan</label>
+            <input id="guestNotes" type="text" placeholder="Meja 1 / alergi makanan"
+              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-1">
+            <button id="submitBtn" type="submit"
+              class="w-full sm:w-auto px-6 py-2.5 text-sm font-semibold rounded-lg bg-stone-900 text-white hover:bg-stone-800 transition disabled:opacity-50">
+              Simpan ke Google Sheet
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Filter & Daftar Tamu -->
+      <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-stone-200 flex flex-col sm:flex-row flex-wrap gap-3 justify-between">
+          <input id="searchInput" type="text" oninput="renderTable()" placeholder="Cari nama, WA, lokasi, atau catatan..."
+            class="w-full sm:w-64 px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-stone-400" />
+          <div class="flex flex-wrap gap-2">
+            <select id="filterCategory" onchange="renderTable()"
+              class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <option value="all">Semua Kategori</option>
+              <option value="Keluarga Pria">Keluarga Pria</option>
+              <option value="Keluarga Wanita">Keluarga Wanita</option>
+              <option value="Teman Pria">Teman Pria</option>
+              <option value="Teman Wanita">Teman Wanita</option>
+              <option value="Kantor">Kantor</option>
+              <option value="VIP">VIP</option>
+              <option value="Umum">Umum</option>
+            </select>
+            <select id="filterLokasi" onchange="renderTable()"
+              class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <option value="all">Semua Lokasi</option>
+              <option value="Subang">Subang</option>
+              <option value="Jember">Jember</option>
+              <option value="Subang/Jember">Subang/Jember</option>
+            </select>
+            <select id="filterStatus" onchange="renderTable()"
+              class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <option value="all">Semua Status</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Hadir</option>
+              <option value="declined">Tidak Hadir</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-stone-50 text-stone-600 text-xs uppercase border-b border-stone-200">
+              <tr>
+                <th class="px-4 py-3">Tamu</th>
+                <th class="px-4 py-3">Kategori</th>
+                <th class="px-4 py-3">Lokasi</th>
+                <th class="px-4 py-3 text-center">Pax</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3">Catatan</th>
+                <th class="px-4 py-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="guestTableBody" class="divide-y divide-stone-100">
+              <tr>
+                <td colspan="7" class="px-4 py-10 text-center text-stone-400">Memuat data dari Google Sheets...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= TAB 2: LIST TASK ================= -->
+    <div id="tab-tasks" class="tab-panel hidden space-y-6">
+      <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+        <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Task Persiapan</h2>
+        <form id="taskForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="taskTitle" type="text" required placeholder="Contoh: Booking gedung akad"
+            class="sm:col-span-2 px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <div class="flex gap-2">
+            <select id="taskLokasi" class="flex-1 px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <option value="Subang">Subang</option>
+              <option value="Jember">Jember</option>
+              <option value="Subang/Jember">Subang/Jember</option>
+            </select>
+            <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-sky-700 text-white hover:bg-sky-800">
+              Tambah
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="bg-white border border-stone-200 rounded-xl shadow-sm divide-y divide-stone-100" id="taskList"></section>
+    </div>
+
+    <!-- ================= TAB 3: LIST VENDOR ================= -->
+    <div id="tab-vendors" class="tab-panel hidden space-y-6">
+      <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+        <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Vendor</h2>
+        <form id="vendorForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <input id="vendorName" type="text" required placeholder="Nama Vendor (mis. Lumina Photo)"
+            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <input id="vendorCategory" type="text" required placeholder="Kategori (Catering, MUA, WO)"
+            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <select id="vendorLokasi" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
             <option value="Subang">Subang</option>
             <option value="Jember">Jember</option>
             <option value="Subang/Jember">Subang/Jember</option>
           </select>
-          <select id="filterStatus" onchange="renderTable()"
-            class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-            <option value="all">Semua Status</option>
-            <option value="pending">Pending</option>
-            <option value="confirmed">Hadir</option>
-            <option value="declined">Tidak Hadir</option>
+          <select id="vendorStatus" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            <option value="Survey">Survey</option>
+            <option value="DP Terbayar">DP Terbayar</option>
+            <option value="Lunas">Lunas</option>
           </select>
-        </div>
-      </div>
+          <input id="vendorPhone" type="tel" placeholder="No. WA Vendor"
+            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <input id="vendorNotes" type="text" placeholder="Catatan paket / pic"
+            class="sm:col-span-2 px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800">
+            Simpan Vendor
+          </button>
+        </form>
+      </section>
 
-      <div class="overflow-x-auto">
+      <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-x-auto">
         <table class="w-full text-sm text-left">
           <thead class="bg-stone-50 text-stone-600 text-xs uppercase border-b border-stone-200">
             <tr>
-              <th class="px-4 py-3">Tamu</th>
+              <th class="px-4 py-3">Vendor</th>
               <th class="px-4 py-3">Kategori</th>
               <th class="px-4 py-3">Lokasi</th>
-              <th class="px-4 py-3 text-center">Pax</th>
               <th class="px-4 py-3">Status</th>
               <th class="px-4 py-3">Catatan</th>
               <th class="px-4 py-3 text-right">Aksi</th>
             </tr>
           </thead>
-          <tbody id="guestTableBody" class="divide-y divide-stone-100">
-            <tr>
-              <td colspan="7" class="px-4 py-10 text-center text-stone-400">Memuat data dari Google Sheets...</td>
-            </tr>
-          </tbody>
+          <tbody id="vendorTableBody" class="divide-y divide-stone-100"></tbody>
         </table>
-      </div>
-    </section>
+      </section>
+    </div>
+
+    <!-- ================= TAB 4: BUDGET ================= -->
+    <div id="tab-budget" class="tab-panel hidden space-y-6">
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-stone-500 font-medium">Total Estimasi</p>
+          <p id="budgetEst" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-amber-700 font-medium">Sudah Dibayar</p>
+          <p id="budgetPaid" class="text-xl font-bold text-amber-700 mt-1">Rp 0</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-emerald-700 font-medium">Sisa Estimasi</p>
+          <p id="budgetRem" class="text-xl font-bold text-emerald-700 mt-1">Rp 0</p>
+        </div>
+      </section>
+
+      <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+        <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Pos Budget</h2>
+        <form id="budgetForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <input id="budgetName" type="text" required placeholder="Pos (mis. Catering)"
+            class="lg:col-span-2 px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <input id="budgetEstInput" type="number" min="0" required placeholder="Estimasi (Rp)"
+            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <input id="budgetPaidInput" type="number" min="0" value="0" placeholder="Dibayar (Rp)"
+            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white hover:bg-amber-800">
+            Tambah
+          </button>
+        </form>
+      </section>
+
+      <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-stone-50 text-stone-600 text-xs uppercase border-b border-stone-200">
+            <tr>
+              <th class="px-4 py-3">Pos Budget</th>
+              <th class="px-4 py-3 text-right">Estimasi</th>
+              <th class="px-4 py-3 text-right">Dibayar</th>
+              <th class="px-4 py-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="budgetTableBody" class="divide-y divide-stone-100"></tbody>
+        </table>
+      </section>
+    </div>
 
   </main>
+
+  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 text-center text-xs text-stone-400">
+    created by galuh
+  </footer>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxf73DxlGQM1E2kJWMYf-MR4GQG48EFA_XG5Mx3gcIAqPcweJir9keubljpuZEyF5E/exec";
 
+    const STORAGE_KEYS = {
+      tasks: "wgf_tasks_v1",
+      vendors: "wgf_vendors_v1",
+      budget: "wgf_budget_v1"
+    };
+
     let guests = [];
+    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEYS.tasks) || "[]");
+    let vendors = JSON.parse(localStorage.getItem(STORAGE_KEYS.vendors) || "[]");
+    let budgetItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.budget) || "[]");
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`tab-${tab}`).classList.remove("hidden");
+
+      const styles = {
+        guests: "border-stone-900 bg-stone-900 text-white",
+        tasks: "border-sky-700 bg-sky-700 text-white",
+        vendors: "border-emerald-700 bg-emerald-700 text-white",
+        budget: "border-amber-700 bg-amber-700 text-white"
+      };
+      const inactive = {
+        guests: "border-stone-300 bg-white text-stone-900",
+        tasks: "border-sky-500/40 bg-sky-50 text-sky-950",
+        vendors: "border-emerald-500/40 bg-emerald-50 text-emerald-950",
+        budget: "border-amber-500/40 bg-amber-50 text-amber-950"
+      };
+
+      ["guests", "tasks", "vendors", "budget"].forEach(key => {
+        const btn = document.getElementById(`menu-${key}`);
+        btn.className = `menu-btn text-left rounded-2xl p-4 border-2 shadow-sm transition hover:opacity-95 ${key === tab ? styles[key] : inactive[key]}`;
+      });
+    }
+
+    function formatRp(n) {
+      return "Rp " + (Number(n) || 0).toLocaleString("id-ID");
+    }
 
     function setSyncStatus(text, type = "neutral") {
       const el = document.getElementById("syncStatus");
@@ -216,6 +420,7 @@
       } catch (err) {
         console.error(err);
         setSyncStatus("Gagal memuat", "error");
+        document.getElementById("badgeGuests").textContent = "0";
         document.getElementById("guestTableBody").innerHTML = `
           <tr>
             <td colspan="7" class="px-4 py-8 text-center text-rose-600">
@@ -246,10 +451,7 @@
       };
 
       try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
         await res.json();
         resetForm();
         await fetchGuests();
@@ -267,10 +469,7 @@
       if (!confirm(`Hapus "${name}" dari daftar tamu?`)) return;
       setSyncStatus("Menghapus...", "loading");
       try {
-        await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "delete", id: String(id) })
-        });
+        await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "delete", id: String(id) }) });
         await fetchGuests();
       } catch (err) {
         console.error(err);
@@ -282,6 +481,7 @@
     function editGuest(id) {
       const g = guests.find(item => String(item.id) === String(id));
       if (!g) return;
+      switchTab("guests");
       document.getElementById("guestId").value = g.id;
       document.getElementById("guestName").value = g.name || "";
       document.getElementById("guestPhone").value = g.phone || "";
@@ -290,7 +490,6 @@
       document.getElementById("guestPax").value = Number(g.pax) || 1;
       document.getElementById("guestStatus").value = g.rsvp_status || "pending";
       document.getElementById("guestNotes").value = g.notes || "";
-
       document.getElementById("formTitle").textContent = "Edit Tamu Undangan";
       document.getElementById("submitBtn").textContent = "Update ke Google Sheet";
       document.getElementById("cancelEditBtn").classList.remove("hidden");
@@ -323,15 +522,14 @@
     function renderStats() {
       const total = guests.length;
       const totalPax = guests.reduce((sum, g) => sum + (Number(g.pax) || 1), 0);
-      const confirmedPax = guests
-        .filter(g => g.rsvp_status === "confirmed")
-        .reduce((sum, g) => sum + (Number(g.pax) || 1), 0);
+      const confirmedPax = guests.filter(g => g.rsvp_status === "confirmed").reduce((sum, g) => sum + (Number(g.pax) || 1), 0);
       const pending = guests.filter(g => g.rsvp_status === "pending" || !g.rsvp_status).length;
 
       document.getElementById("statTotal").textContent = total;
       document.getElementById("statPax").textContent = totalPax;
       document.getElementById("statConfirmed").textContent = confirmedPax;
       document.getElementById("statPending").textContent = pending;
+      document.getElementById("badgeGuests").textContent = total;
     }
 
     function renderTable() {
@@ -382,6 +580,138 @@
       }).join("");
     }
 
+    // Tasks
+    document.getElementById("taskForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      tasks.unshift({
+        id: Date.now(),
+        title: document.getElementById("taskTitle").value.trim(),
+        lokasi: document.getElementById("taskLokasi").value,
+        done: false
+      });
+      localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks));
+      e.target.reset();
+      renderTasks();
+    });
+
+    function toggleTask(id) {
+      tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const doneCount = tasks.filter(t => t.done).length;
+      document.getElementById("badgeTasks").textContent = `${doneCount}/${tasks.length}`;
+      const el = document.getElementById("taskList");
+      if (!tasks.length) {
+        el.innerHTML = `<div class="p-8 text-center text-sm text-stone-400">Belum ada task. Tambahkan persiapan pernikahan di atas.</div>`;
+        return;
+      }
+      el.innerHTML = tasks.map(t => `
+        <div class="p-4 flex items-center justify-between gap-3">
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})" class="w-4 h-4 rounded" />
+            <span class="${t.done ? "line-through text-stone-400" : "text-stone-900 font-medium"} text-sm">${escapeHtml(t.title)}</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">${escapeHtml(t.lokasi)}</span>
+          </label>
+          <button onclick="deleteTask(${t.id})" class="text-xs text-rose-600 hover:underline">Hapus</button>
+        </div>
+      `).join("");
+    }
+
+    // Vendors
+    document.getElementById("vendorForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      vendors.unshift({
+        id: Date.now(),
+        name: document.getElementById("vendorName").value.trim(),
+        category: document.getElementById("vendorCategory").value.trim(),
+        lokasi: document.getElementById("vendorLokasi").value,
+        status: document.getElementById("vendorStatus").value,
+        phone: document.getElementById("vendorPhone").value.trim(),
+        notes: document.getElementById("vendorNotes").value.trim()
+      });
+      localStorage.setItem(STORAGE_KEYS.vendors, JSON.stringify(vendors));
+      e.target.reset();
+      renderVendors();
+    });
+
+    function deleteVendor(id) {
+      vendors = vendors.filter(v => v.id !== id);
+      localStorage.setItem(STORAGE_KEYS.vendors, JSON.stringify(vendors));
+      renderVendors();
+    }
+
+    function renderVendors() {
+      document.getElementById("badgeVendors").textContent = vendors.length;
+      const tbody = document.getElementById("vendorTableBody");
+      if (!vendors.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-stone-400">Belum ada data vendor.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = vendors.map(v => `
+        <tr class="hover:bg-stone-50">
+          <td class="px-4 py-3 font-semibold">${escapeHtml(v.name)}<div class="text-xs text-stone-500">${escapeHtml(v.phone || "-")}</div></td>
+          <td class="px-4 py-3">${escapeHtml(v.category)}</td>
+          <td class="px-4 py-3">${escapeHtml(v.lokasi)}</td>
+          <td class="px-4 py-3"><span class="px-2 py-0.5 text-xs rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(v.status)}</span></td>
+          <td class="px-4 py-3 text-xs text-stone-600">${escapeHtml(v.notes || "-")}</td>
+          <td class="px-4 py-3 text-right"><button onclick="deleteVendor(${v.id})" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
+        </tr>
+      `).join("");
+    }
+
+    // Budget
+    document.getElementById("budgetForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      budgetItems.unshift({
+        id: Date.now(),
+        name: document.getElementById("budgetName").value.trim(),
+        est: Number(document.getElementById("budgetEstInput").value) || 0,
+        paid: Number(document.getElementById("budgetPaidInput").value) || 0
+      });
+      localStorage.setItem(STORAGE_KEYS.budget, JSON.stringify(budgetItems));
+      e.target.reset();
+      document.getElementById("budgetPaidInput").value = 0;
+      renderBudget();
+    });
+
+    function deleteBudget(id) {
+      budgetItems = budgetItems.filter(b => b.id !== id);
+      localStorage.setItem(STORAGE_KEYS.budget, JSON.stringify(budgetItems));
+      renderBudget();
+    }
+
+    function renderBudget() {
+      const est = budgetItems.reduce((s, b) => s + (Number(b.est) || 0), 0);
+      const paid = budgetItems.reduce((s, b) => s + (Number(b.paid) || 0), 0);
+      document.getElementById("budgetEst").textContent = formatRp(est);
+      document.getElementById("budgetPaid").textContent = formatRp(paid);
+      document.getElementById("budgetRem").textContent = formatRp(est - paid);
+      document.getElementById("badgeBudget").textContent = formatRp(est);
+
+      const tbody = document.getElementById("budgetTableBody");
+      if (!budgetItems.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-stone-400">Belum ada pos budget.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = budgetItems.map(b => `
+        <tr class="hover:bg-stone-50">
+          <td class="px-4 py-3 font-medium">${escapeHtml(b.name)}</td>
+          <td class="px-4 py-3 text-right">${formatRp(b.est)}</td>
+          <td class="px-4 py-3 text-right text-amber-700 font-medium">${formatRp(b.paid)}</td>
+          <td class="px-4 py-3 text-right"><button onclick="deleteBudget(${b.id})" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
+        </tr>
+      `).join("");
+    }
+
     function exportCSV() {
       const headers = ["id", "name", "phone", "category", "lokasi", "pax", "rsvp_status", "notes"];
       const rows = guests.map(g => headers.map(h => `"${String(g[h] ?? "").replace(/"/g, '""')}"`).join(","));
@@ -405,7 +735,9 @@
       return String(str ?? "").replace(/['"\\]/g, "\\$&");
     }
 
-    // Load pertama kali
+    renderTasks();
+    renderVendors();
+    renderBudget();
     fetchGuests();
   </script>
 </body>
