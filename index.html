@@ -85,7 +85,7 @@
             <span id="badgeBudget" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950">Rp 0</span>
           </div>
           <div class="font-serif-title text-2xl font-semibold mt-3">Budget</div>
-          <p class="text-xs text-amber-800 mt-1">Estimasi, realisasi & selisih (Google Sheets)</p>
+          <p class="text-xs text-amber-800 mt-1">Pos budget & budget pasangan</p>
         </button>
       </div>
     </section>
@@ -309,78 +309,185 @@
 
     <!-- ================= TAB 4: BUDGET ================= -->
     <div id="tab-budget" class="tab-panel hidden space-y-6">
-      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-          <p class="text-xs text-stone-500 font-medium">Total Estimasi</p>
-          <p id="budgetEst" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
-        </div>
-        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-          <p class="text-xs text-stone-700 font-medium">Total Realisasi</p>
-          <p id="budgetActual" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
-        </div>
-        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-          <p class="text-xs text-stone-500 font-medium">Selisih (Realisasi - Est)</p>
-          <p id="budgetDiff" class="text-xl font-bold text-emerald-700 mt-1">Rp 0</p>
-          <p id="budgetDiffNote" class="text-[11px] text-stone-500 mt-0.5">Sesuai estimasi</p>
-        </div>
-        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-          <p class="text-xs text-amber-700 font-medium">Sudah Dibayar</p>
-          <p id="budgetPaid" class="text-xl font-bold text-amber-700 mt-1">Rp 0</p>
-        </div>
-      </section>
 
-      <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
-        <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Pos Budget</h2>
-        <form id="budgetForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
-          <input id="budgetName" type="text" required placeholder="Pos (mis. Catering)"
-            class="lg:col-span-2 px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-          <select id="budgetLokasi" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-            <option value="Subang">Subang</option>
-            <option value="Jember">Jember</option>
-            <option value="Subang/Jember">Subang/Jember</option>
-          </select>
-          <input id="budgetEstInput" type="number" min="0" required placeholder="Estimasi (Rp)"
-            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-          <input id="budgetActualInput" type="number" min="0" value="0" placeholder="Realisasi (Rp)"
-            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-          <input id="budgetPaidInput" type="number" min="0" value="0" placeholder="Dibayar (Rp)"
-            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-          <div class="sm:col-span-2 lg:col-span-6 flex justify-end">
-            <button type="submit" class="w-full sm:w-auto px-5 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white hover:bg-amber-800">
-              Tambah Pos Budget
-            </button>
+      <!-- Sub-menu Budget -->
+      <div class="inline-flex rounded-xl bg-stone-200/70 p-1 gap-1">
+        <button type="button" data-budget-sub="pos" id="subbtn-pos"
+          class="px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white shadow-sm transition">
+          1. Pos Budget
+        </button>
+        <button type="button" data-budget-sub="couple" id="subbtn-couple"
+          class="px-4 py-2 text-sm font-semibold rounded-lg text-stone-700 hover:bg-white/70 transition">
+          2. Budget Pasangan
+        </button>
+      </div>
+
+      <!-- SUB-MENU 1: POS BUDGET -->
+      <div id="budget-sub-pos" class="budget-subpanel space-y-6">
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+            <p class="text-xs text-stone-500 font-medium">Total Estimasi</p>
+            <p id="budgetEst" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
           </div>
-        </form>
-      </section>
+          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+            <p class="text-xs text-stone-700 font-medium">Total Realisasi</p>
+            <p id="budgetActual" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+            <p class="text-xs text-stone-500 font-medium">Selisih (Realisasi - Est)</p>
+            <p id="budgetDiff" class="text-xl font-bold text-emerald-700 mt-1">Rp 0</p>
+            <p id="budgetDiffNote" class="text-[11px] text-stone-500 mt-0.5">Sesuai estimasi</p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+            <p class="text-xs text-amber-700 font-medium">Sudah Dibayar</p>
+            <p id="budgetPaid" class="text-xl font-bold text-amber-700 mt-1">Rp 0</p>
+          </div>
+        </section>
 
-      <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
-        <div class="p-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-medium text-stone-500">Daftar Pos Budget</span>
-          <select id="filterBudgetLokasi" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-            <option value="all">Semua Lokasi</option>
-            <option value="Subang">Subang</option>
-            <option value="Jember">Jember</option>
-            <option value="Subang/Jember">Subang/Jember</option>
-          </select>
-        </div>
+        <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+          <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Pos Budget</h2>
+          <form id="budgetForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <input id="budgetName" type="text" required placeholder="Pos (mis. Catering)"
+              class="lg:col-span-2 px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            <select id="budgetLokasi" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <option value="Subang">Subang</option>
+              <option value="Jember">Jember</option>
+              <option value="Subang/Jember">Subang/Jember</option>
+            </select>
+            <input id="budgetEstInput" type="number" min="0" required placeholder="Estimasi (Rp)"
+              class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            <input id="budgetActualInput" type="number" min="0" value="0" placeholder="Realisasi (Rp)"
+              class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            <input id="budgetPaidInput" type="number" min="0" value="0" placeholder="Dibayar (Rp)"
+              class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            <div class="sm:col-span-2 lg:col-span-6 flex justify-end">
+              <button type="submit" class="w-full sm:w-auto px-5 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white hover:bg-amber-800">
+                Tambah Pos Budget
+              </button>
+            </div>
+          </form>
+        </section>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left">
-            <thead class="bg-stone-50 text-stone-600 text-xs uppercase border-b border-stone-200">
-              <tr>
-                <th class="px-4 py-3">Pos Budget</th>
-                <th class="px-4 py-3">Lokasi</th>
-                <th class="px-4 py-3 text-right">Estimasi</th>
-                <th class="px-4 py-3 text-right">Realisasi</th>
-                <th class="px-4 py-3 text-right">Selisih</th>
-                <th class="px-4 py-3 text-right">Dibayar</th>
-                <th class="px-4 py-3 text-right">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="budgetTableBody" class="divide-y divide-stone-100"></tbody>
-          </table>
-        </div>
-      </section>
+        <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium text-stone-500">Daftar Pos Budget</span>
+            <select id="filterBudgetLokasi" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <option value="all">Semua Lokasi</option>
+              <option value="Subang">Subang</option>
+              <option value="Jember">Jember</option>
+              <option value="Subang/Jember">Subang/Jember</option>
+            </select>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-stone-50 text-stone-600 text-xs uppercase border-b border-stone-200">
+                <tr>
+                  <th class="px-4 py-3">Pos Budget</th>
+                  <th class="px-4 py-3">Lokasi</th>
+                  <th class="px-4 py-3 text-right">Estimasi</th>
+                  <th class="px-4 py-3 text-right">Realisasi</th>
+                  <th class="px-4 py-3 text-right">Selisih</th>
+                  <th class="px-4 py-3 text-right">Dibayar</th>
+                  <th class="px-4 py-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="budgetTableBody" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- SUB-MENU 2: BUDGET PASANGAN -->
+      <div id="budget-sub-couple" class="budget-subpanel hidden space-y-6">
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+            <p class="text-xs text-stone-500 font-medium">Total Dana Pasangan</p>
+            <p id="coupleTotalDana" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+            <p class="text-xs text-sky-700 font-medium">Total Pria</p>
+            <p id="coupleTotalPria" class="text-xl font-bold text-sky-700 mt-1">Rp 0</p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+            <p class="text-xs text-rose-700 font-medium">Total Wanita</p>
+            <p id="coupleTotalWanita" class="text-xl font-bold text-rose-700 mt-1">Rp 0</p>
+          </div>
+        </section>
+
+        <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+          <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Budget Pasangan</h2>
+          <form id="coupleBudgetForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">Kategori *</label>
+              <select id="coupleKategori" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+                <option value="Pria">Pria</option>
+                <option value="Wanita">Wanita</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">Sumber Kantong *</label>
+              <select id="coupleSumber" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+                <option value="Saham">Saham</option>
+                <option value="Tabungan">Tabungan</option>
+                <option value="Reksadana">Reksadana</option>
+                <option value="Lain-lain">Lain-lain</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">Dana (Rp) *</label>
+              <input id="coupleDanaInput" type="number" min="0" required placeholder="Contoh: 50000000"
+                class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">Catatan</label>
+              <input id="coupleNotesInput" type="text" placeholder="Opsional (mis. BCA / Bibit)"
+                class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full px-5 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white hover:bg-amber-800">
+                Simpan Dana
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium text-stone-500">Daftar Budget Pasangan</span>
+            <div class="flex flex-wrap gap-2">
+              <select id="filterCoupleKategori" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+                <option value="all">Semua Kategori</option>
+                <option value="Pria">Pria</option>
+                <option value="Wanita">Wanita</option>
+              </select>
+              <select id="filterCoupleSumber" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+                <option value="all">Semua Sumber Kantong</option>
+                <option value="Saham">Saham</option>
+                <option value="Tabungan">Tabungan</option>
+                <option value="Reksadana">Reksadana</option>
+                <option value="Lain-lain">Lain-lain</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-stone-50 text-stone-600 text-xs uppercase border-b border-stone-200">
+                <tr>
+                  <th class="px-4 py-3">Kategori</th>
+                  <th class="px-4 py-3">Sumber Kantong</th>
+                  <th class="px-4 py-3 text-right">Dana</th>
+                  <th class="px-4 py-3">Catatan</th>
+                  <th class="px-4 py-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="coupleBudgetTableBody" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
     </div>
 
   </main>
@@ -398,8 +505,13 @@
       }
     });
 
-    const API_URL = "https://script.google.com/macros/s/AKfycbzjd0d7ffxBCeYkHXJJ9vbVFjpDu0y45gpc1Em0Ps5uaysV57mlht0ziRHbxkfDrrQ/exec";
-    const STORAGE_KEYS = { tasks: "wgf_tasks_v1", vendors: "wgf_vendors_v1", budget: "wgf_budget_v1" };
+    const API_URL = "https://script.google.com/macros/s/AKfycbxifp8FhRRw_qyGAH4j4fFXz43LOwAEvUybJXaSO4-vTm6dhbeGvoFJxn_21vanlUQ/exec";
+    const STORAGE_KEYS = {
+      tasks: "wgf_tasks_v1",
+      vendors: "wgf_vendors_v1",
+      budget: "wgf_budget_v1",
+      coupleBudget: "wgf_couple_budget_v1"
+    };
 
     function safeRead(key) {
       try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; }
@@ -409,11 +521,13 @@
     }
 
     let activeTab = null;
+    let activeBudgetSub = "pos";
     let guests = [];
     let tasks = safeRead(STORAGE_KEYS.tasks);
     let vendors = safeRead(STORAGE_KEYS.vendors);
     let budgetItems = safeRead(STORAGE_KEYS.budget);
-    const loaded = { guests: false, tasks: false, vendors: false, budget: false };
+    let coupleBudgetItems = safeRead(STORAGE_KEYS.coupleBudget);
+    const loaded = { guests: false, tasks: false, vendors: false, budget: false, coupleBudget: false };
 
     const LABELS = { guests: "List Tamu", tasks: "List Task", vendors: "List Vendor", budget: "Budget" };
 
@@ -442,6 +556,23 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
+    function switchBudgetSub(sub) {
+      activeBudgetSub = sub === "couple" ? "couple" : "pos";
+      document.getElementById("budget-sub-pos").classList.toggle("hidden", activeBudgetSub !== "pos");
+      document.getElementById("budget-sub-couple").classList.toggle("hidden", activeBudgetSub !== "couple");
+
+      const posBtn = document.getElementById("subbtn-pos");
+      const coupleBtn = document.getElementById("subbtn-couple");
+      posBtn.className = activeBudgetSub === "pos"
+        ? "px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white shadow-sm transition"
+        : "px-4 py-2 text-sm font-semibold rounded-lg text-stone-700 hover:bg-white/70 transition";
+      coupleBtn.className = activeBudgetSub === "couple"
+        ? "px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white shadow-sm transition"
+        : "px-4 py-2 text-sm font-semibold rounded-lg text-stone-700 hover:bg-white/70 transition";
+
+      if (activeBudgetSub === "couple" && !loaded.coupleBudget) fetchCoupleBudget();
+    }
+
     function switchTab(tab) {
       const panel = document.getElementById("tab-" + tab);
       if (!panel) return;
@@ -459,7 +590,10 @@
       if (tab === "guests" && !loaded.guests) fetchGuests();
       if (tab === "tasks" && !loaded.tasks) fetchTasks();
       if (tab === "vendors" && !loaded.vendors) fetchVendors();
-      if (tab === "budget" && !loaded.budget) fetchBudget();
+      if (tab === "budget") {
+        if (!loaded.budget) fetchBudget();
+        if (activeBudgetSub === "couple" && !loaded.coupleBudget) fetchCoupleBudget();
+      }
 
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -467,12 +601,17 @@
     function refreshActiveTab() {
       if (activeTab === "tasks") return fetchTasks();
       if (activeTab === "vendors") return fetchVendors();
-      if (activeTab === "budget") return fetchBudget();
+      if (activeTab === "budget") {
+        return activeBudgetSub === "couple" ? fetchCoupleBudget() : fetchBudget();
+      }
       return fetchGuests();
     }
 
     document.querySelectorAll("[data-open-tab]").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.getAttribute("data-open-tab")));
+    });
+    document.querySelectorAll("[data-budget-sub]").forEach(btn => {
+      btn.addEventListener("click", () => switchBudgetSub(btn.getAttribute("data-budget-sub")));
     });
     document.getElementById("brandHomeBtn").addEventListener("click", goHome);
     document.getElementById("backHomeBtn").addEventListener("click", goHome);
@@ -484,6 +623,8 @@
     document.getElementById("filterLokasi").addEventListener("change", renderTable);
     document.getElementById("filterStatus").addEventListener("change", renderTable);
     document.getElementById("filterBudgetLokasi").addEventListener("change", renderBudget);
+    document.getElementById("filterCoupleKategori").addEventListener("change", renderCoupleBudget);
+    document.getElementById("filterCoupleSumber").addEventListener("change", renderCoupleBudget);
 
     function formatRp(n) { return "Rp " + (Number(n) || 0).toLocaleString("id-ID"); }
 
@@ -797,7 +938,7 @@
       </tr>`).join("");
     }
 
-    // Budget
+    // Budget - Sub-menu 1: Pos Budget
     async function fetchBudget() {
       setSyncStatus("Memuat Budget...", "loading");
       try {
@@ -910,6 +1051,96 @@
       }).join("");
     }
 
+    // Budget - Sub-menu 2: Budget Pasangan
+    async function fetchCoupleBudget() {
+      setSyncStatus("Memuat Budget Pasangan...", "loading");
+      try {
+        const rows = await apiGet("CoupleBudget");
+        coupleBudgetItems = rows.map(r => ({
+          id: String(r.id),
+          kategori: String(r.kategori || "Pria"),
+          sumber_kantong: String(r.sumber_kantong || "Tabungan"),
+          dana: Number(r.dana) || 0,
+          notes: String(r.notes || "")
+        }));
+        loaded.coupleBudget = true;
+        safeWrite(STORAGE_KEYS.coupleBudget, coupleBudgetItems);
+        setSyncStatus("Tersinkron", "ok");
+      } catch {
+        setSyncStatus("Mode Lokal", "error");
+      }
+      renderCoupleBudget();
+    }
+
+    document.getElementById("coupleBudgetForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const item = {
+        id: String(Date.now()),
+        kategori: document.getElementById("coupleKategori").value,
+        sumber_kantong: document.getElementById("coupleSumber").value,
+        dana: Number(document.getElementById("coupleDanaInput").value) || 0,
+        notes: document.getElementById("coupleNotesInput").value.trim()
+      };
+      coupleBudgetItems.unshift(item);
+      safeWrite(STORAGE_KEYS.coupleBudget, coupleBudgetItems);
+      e.target.reset();
+      renderCoupleBudget();
+      try {
+        setSyncStatus("Menyimpan...", "loading");
+        await apiPost("CoupleBudget", { action: "upsert", ...item });
+        setSyncStatus("Tersinkron", "ok");
+      } catch { setSyncStatus("Gagal simpan", "error"); }
+    });
+
+    async function deleteCoupleBudget(id) {
+      coupleBudgetItems = coupleBudgetItems.filter(b => String(b.id) !== String(id));
+      safeWrite(STORAGE_KEYS.coupleBudget, coupleBudgetItems);
+      renderCoupleBudget();
+      try {
+        setSyncStatus("Menghapus...", "loading");
+        await apiPost("CoupleBudget", { action: "delete", id: String(id) });
+        setSyncStatus("Tersinkron", "ok");
+      } catch { setSyncStatus("Gagal hapus", "error"); }
+    }
+
+    function renderCoupleBudget() {
+      const katFilter = document.getElementById("filterCoupleKategori").value;
+      const sumFilter = document.getElementById("filterCoupleSumber").value;
+      const filtered = coupleBudgetItems.filter(b =>
+        (katFilter === "all" || b.kategori === katFilter) &&
+        (sumFilter === "all" || b.sumber_kantong === sumFilter)
+      );
+
+      const totalDana = filtered.reduce((s, b) => s + (Number(b.dana) || 0), 0);
+      const totalPria = filtered.filter(b => b.kategori === "Pria").reduce((s, b) => s + (Number(b.dana) || 0), 0);
+      const totalWanita = filtered.filter(b => b.kategori === "Wanita").reduce((s, b) => s + (Number(b.dana) || 0), 0);
+
+      document.getElementById("coupleTotalDana").textContent = formatRp(totalDana);
+      document.getElementById("coupleTotalPria").textContent = formatRp(totalPria);
+      document.getElementById("coupleTotalWanita").textContent = formatRp(totalWanita);
+
+      const tbody = document.getElementById("coupleBudgetTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-stone-400">Belum ada data budget pasangan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(b => {
+        const katBadge = b.kategori === "Wanita"
+          ? `<span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-rose-50 text-rose-700 border border-rose-200">Wanita</span>`
+          : `<span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-sky-50 text-sky-700 border border-sky-200">Pria</span>`;
+        return `<tr class="hover:bg-stone-50">
+          <td class="px-4 py-3 whitespace-nowrap">${katBadge}</td>
+          <td class="px-4 py-3 whitespace-nowrap font-medium">${escapeHtml(b.sumber_kantong)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap font-semibold text-stone-900">${formatRp(b.dana)}</td>
+          <td class="px-4 py-3 text-xs text-stone-600">${escapeHtml(b.notes || "-")}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap">
+            <button type="button" onclick="deleteCoupleBudget('${escapeJs(b.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>
+          </td>
+        </tr>`;
+      }).join("");
+    }
+
     function exportCSV() {
       const headers = ["id", "name", "phone", "category", "lokasi", "pax", "rsvp_status", "notes"];
       const rows = guests.map(g => headers.map(h => `"${String(g[h] ?? "").replace(/"/g, '""')}"`).join(","));
@@ -927,6 +1158,7 @@
     renderTasks();
     renderVendors();
     renderBudget();
+    renderCoupleBudget();
   </script>
 </body>
 </html>
