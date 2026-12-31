@@ -65,7 +65,7 @@
             <span id="badgeTasks" class="text-xs px-2.5 py-0.5 rounded-full bg-sky-200 text-sky-950">0/0</span>
           </div>
           <div class="font-serif-title text-2xl font-semibold mt-3">List Task</div>
-          <p class="text-xs text-sky-800 mt-1">Checklist persiapan acara (Google Sheets)</p>
+          <p class="text-xs text-sky-800 mt-1">Checklist persiapan acara</p>
         </button>
 
         <button type="button" data-open-tab="vendors"
@@ -75,7 +75,7 @@
             <span id="badgeVendors" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950">0</span>
           </div>
           <div class="font-serif-title text-2xl font-semibold mt-3">List Vendor</div>
-          <p class="text-xs text-emerald-800 mt-1">Kontrak, DP & PIC vendor (Google Sheets)</p>
+          <p class="text-xs text-emerald-800 mt-1">Kontrak, DP & PIC vendor</p>
         </button>
 
         <button type="button" data-open-tab="budget"
@@ -85,7 +85,7 @@
             <span id="badgeBudget" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950">Rp 0</span>
           </div>
           <div class="font-serif-title text-2xl font-semibold mt-3">Budget</div>
-          <p class="text-xs text-amber-800 mt-1">Pos budget & budget pasangan</p>
+          <p class="text-xs text-amber-800 mt-1">Estimasi, aktual & sisa</p>
         </button>
       </div>
     </section>
@@ -120,87 +120,70 @@
         </div>
       </section>
 
-      <!-- Trigger & Form Tambah / Edit Tamu (Default: Form Hide) -->
       <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
-        <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center justify-between mb-4">
+          <h2 id="formTitle" class="font-serif-title text-lg font-semibold text-stone-900">Tambah Tamu Undangan</h2>
+          <button id="cancelEditBtn" type="button" class="hidden text-xs text-stone-500 hover:text-stone-800 underline">
+            Batal Edit
+          </button>
+        </div>
+        <form id="guestForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <input type="hidden" id="guestId" />
           <div>
-            <h2 id="formTitle" class="font-serif-title text-lg font-semibold text-stone-900">Daftar Tamu Undangan</h2>
-            <p id="formSubtitle" class="text-xs text-stone-500">Klik tombol untuk menambah atau mengedit tamu</p>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Nama Tamu *</label>
+            <input id="guestName" type="text" required placeholder="Contoh: Budi Santoso"
+              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
           </div>
-          <div class="flex items-center gap-3">
-            <button id="toggleGuestFormBtn" type="button"
-              class="px-4 py-2 text-sm font-semibold rounded-lg bg-stone-900 text-white hover:bg-stone-800 transition">
-              + Tambah Tamu
-            </button>
-            <button id="cancelEditBtn" type="button" class="hidden text-xs text-stone-500 hover:text-stone-800 underline">
-              Batal Edit
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">No. WhatsApp</label>
+            <input id="guestPhone" type="tel" placeholder="081234567890"
+              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Kategori</label>
+            <select id="guestCategory" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <option value="Keluarga Pria">Keluarga Pria</option>
+              <option value="Keluarga Wanita">Keluarga Wanita</option>
+              <option value="Teman Pria">Teman Pria</option>
+              <option value="Teman Wanita">Teman Wanita</option>
+              <option value="Kantor">Kantor</option>
+              <option value="VIP">VIP</option>
+              <option value="Umum">Umum</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Lokasi</label>
+            <select id="guestLokasi" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <option value="Subang">Subang</option>
+              <option value="Jember">Jember</option>
+              <option value="Subang/Jember">Subang/Jember</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Jumlah Orang (Pax)</label>
+            <input id="guestPax" type="number" min="1" value="1"
+              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Status RSVP</label>
+            <select id="guestStatus" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <option value="pending">Pending</option>
+              <option value="confirmed">Hadir</option>
+              <option value="declined">Tidak Hadir</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3">
+            <label class="block text-xs font-medium text-stone-600 mb-1">Catatan</label>
+            <input id="guestNotes" type="text" placeholder="Meja 1 / alergi makanan"
+              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-1">
+            <button id="submitBtn" type="submit"
+              class="w-full sm:w-auto px-6 py-2.5 text-sm font-semibold rounded-lg bg-stone-900 text-white hover:bg-stone-800 transition disabled:opacity-50">
+              Simpan ke Google Sheet
             </button>
           </div>
-        </div>
-
-        <div id="guestFormWrapper" class="hidden mt-5 pt-5 border-t border-stone-100">
-          <form id="guestForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            <input type="hidden" id="guestId" />
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">Nama Tamu *</label>
-              <input id="guestName" type="text" required placeholder="Contoh: Budi Santoso"
-                class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">No. WhatsApp</label>
-              <input id="guestPhone" type="tel" placeholder="081234567890"
-                class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">Kategori</label>
-              <select id="guestCategory" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-                <option value="Keluarga Pria">Keluarga Pria</option>
-                <option value="Keluarga Wanita">Keluarga Wanita</option>
-                <option value="Teman Pria">Teman Pria</option>
-                <option value="Teman Wanita">Teman Wanita</option>
-                <option value="Kantor">Kantor</option>
-                <option value="VIP">VIP</option>
-                <option value="Umum">Umum</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">Lokasi</label>
-              <select id="guestLokasi" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-                <option value="Subang">Subang</option>
-                <option value="Jember">Jember</option>
-                <option value="Subang/Jember">Subang/Jember</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">Jumlah Orang (Pax)</label>
-              <input id="guestPax" type="number" min="1" value="1"
-                class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">Status RSVP</label>
-              <select id="guestStatus" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-                <option value="pending">Pending</option>
-                <option value="confirmed">Hadir</option>
-                <option value="declined">Tidak Hadir</option>
-              </select>
-            </div>
-            <div class="sm:col-span-2 lg:col-span-3">
-              <label class="block text-xs font-medium text-stone-600 mb-1">Catatan</label>
-              <input id="guestNotes" type="text" placeholder="Meja 1 / alergi makanan"
-                class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-            </div>
-            <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap justify-end gap-2 pt-1">
-              <button id="closeGuestFormBtn" type="button"
-                class="px-4 py-2.5 text-sm font-medium rounded-lg border border-stone-300 bg-white hover:bg-stone-50 transition">
-                Tutup
-              </button>
-              <button id="submitBtn" type="submit"
-                class="w-full sm:w-auto px-6 py-2.5 text-sm font-semibold rounded-lg bg-stone-900 text-white hover:bg-stone-800 transition disabled:opacity-50">
-                Simpan ke Google Sheet
-              </button>
-            </div>
-          </form>
-        </div>
+        </form>
       </section>
 
       <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
@@ -252,26 +235,6 @@
               </tr>
             </tbody>
           </table>
-        </div>
-
-        <!-- Pagination Bar -->
-        <div id="guestPagination" class="px-4 py-3 border-t border-stone-200 bg-stone-50 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-          <div id="paginationInfo" class="text-stone-600">Menampilkan 0 data</div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="toggleShowAllBtn" type="button"
-              class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 font-medium transition">
-              Tampilkan Semua
-            </button>
-            <button id="prevPageBtn" type="button"
-              class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 disabled:opacity-40 transition">
-              Prev
-            </button>
-            <span id="pageIndicator" class="px-2 font-medium text-stone-700">1 / 1</span>
-            <button id="nextPageBtn" type="button"
-              class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 disabled:opacity-40 transition">
-              Next →
-            </button>
-          </div>
         </div>
       </section>
     </div>
@@ -346,185 +309,49 @@
 
     <!-- ================= TAB 4: BUDGET ================= -->
     <div id="tab-budget" class="tab-panel hidden space-y-6">
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-stone-500 font-medium">Total Estimasi</p>
+          <p id="budgetEst" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-amber-700 font-medium">Sudah Dibayar</p>
+          <p id="budgetPaid" class="text-xl font-bold text-amber-700 mt-1">Rp 0</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <p class="text-xs text-emerald-700 font-medium">Sisa Estimasi</p>
+          <p id="budgetRem" class="text-xl font-bold text-emerald-700 mt-1">Rp 0</p>
+        </div>
+      </section>
 
-      <!-- Sub-menu Budget -->
-      <div class="inline-flex rounded-xl bg-stone-200/70 p-1 gap-1">
-        <button type="button" data-budget-sub="pos" id="subbtn-pos"
-          class="px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white shadow-sm transition">
-          1. Pos Budget
-        </button>
-        <button type="button" data-budget-sub="couple" id="subbtn-couple"
-          class="px-4 py-2 text-sm font-semibold rounded-lg text-stone-700 hover:bg-white/70 transition">
-          2. Budget Pasangan
-        </button>
-      </div>
+      <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+        <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Pos Budget</h2>
+        <form id="budgetForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <input id="budgetName" type="text" required placeholder="Pos (mis. Catering)"
+            class="lg:col-span-2 px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <input id="budgetEstInput" type="number" min="0" required placeholder="Estimasi (Rp)"
+            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <input id="budgetPaidInput" type="number" min="0" value="0" placeholder="Dibayar (Rp)"
+            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white hover:bg-amber-800">
+            Tambah
+          </button>
+        </form>
+      </section>
 
-      <!-- SUB-MENU 1: POS BUDGET -->
-      <div id="budget-sub-pos" class="budget-subpanel space-y-6">
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-            <p class="text-xs text-stone-500 font-medium">Total Estimasi</p>
-            <p id="budgetEst" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
-          </div>
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-            <p class="text-xs text-stone-700 font-medium">Total Realisasi</p>
-            <p id="budgetActual" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
-          </div>
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-            <p class="text-xs text-stone-500 font-medium">Selisih (Realisasi - Est)</p>
-            <p id="budgetDiff" class="text-xl font-bold text-emerald-700 mt-1">Rp 0</p>
-            <p id="budgetDiffNote" class="text-[11px] text-stone-500 mt-0.5">Sesuai estimasi</p>
-          </div>
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-            <p class="text-xs text-amber-700 font-medium">Sudah Dibayar</p>
-            <p id="budgetPaid" class="text-xl font-bold text-amber-700 mt-1">Rp 0</p>
-          </div>
-        </section>
-
-        <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
-          <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Pos Budget</h2>
-          <form id="budgetForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
-            <input id="budgetName" type="text" required placeholder="Pos (mis. Catering)"
-              class="lg:col-span-2 px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-            <select id="budgetLokasi" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-              <option value="Subang">Subang</option>
-              <option value="Jember">Jember</option>
-              <option value="Subang/Jember">Subang/Jember</option>
-            </select>
-            <input id="budgetEstInput" type="number" min="0" required placeholder="Estimasi (Rp)"
-              class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-            <input id="budgetActualInput" type="number" min="0" value="0" placeholder="Realisasi (Rp)"
-              class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-            <input id="budgetPaidInput" type="number" min="0" value="0" placeholder="Dibayar (Rp)"
-              class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-            <div class="sm:col-span-2 lg:col-span-6 flex justify-end">
-              <button type="submit" class="w-full sm:w-auto px-5 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white hover:bg-amber-800">
-                Tambah Pos Budget
-              </button>
-            </div>
-          </form>
-        </section>
-
-        <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
-          <div class="p-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-medium text-stone-500">Daftar Pos Budget</span>
-            <select id="filterBudgetLokasi" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-              <option value="all">Semua Lokasi</option>
-              <option value="Subang">Subang</option>
-              <option value="Jember">Jember</option>
-              <option value="Subang/Jember">Subang/Jember</option>
-            </select>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-stone-50 text-stone-600 text-xs uppercase border-b border-stone-200">
-                <tr>
-                  <th class="px-4 py-3">Pos Budget</th>
-                  <th class="px-4 py-3">Lokasi</th>
-                  <th class="px-4 py-3 text-right">Estimasi</th>
-                  <th class="px-4 py-3 text-right">Realisasi</th>
-                  <th class="px-4 py-3 text-right">Selisih</th>
-                  <th class="px-4 py-3 text-right">Dibayar</th>
-                  <th class="px-4 py-3 text-right">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="budgetTableBody" class="divide-y divide-stone-100"></tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-
-      <!-- SUB-MENU 2: BUDGET PASANGAN -->
-      <div id="budget-sub-couple" class="budget-subpanel hidden space-y-6">
-        <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-            <p class="text-xs text-stone-500 font-medium">Total Dana Pasangan</p>
-            <p id="coupleTotalDana" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
-          </div>
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-            <p class="text-xs text-sky-700 font-medium">Total Pria</p>
-            <p id="coupleTotalPria" class="text-xl font-bold text-sky-700 mt-1">Rp 0</p>
-          </div>
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
-            <p class="text-xs text-rose-700 font-medium">Total Wanita</p>
-            <p id="coupleTotalWanita" class="text-xl font-bold text-rose-700 mt-1">Rp 0</p>
-          </div>
-        </section>
-
-        <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
-          <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Budget Pasangan</h2>
-          <form id="coupleBudgetForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">Kategori *</label>
-              <select id="coupleKategori" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-                <option value="Pria">Pria</option>
-                <option value="Wanita">Wanita</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">Sumber Kantong *</label>
-              <select id="coupleSumber" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-                <option value="Saham">Saham</option>
-                <option value="Tabungan">Tabungan</option>
-                <option value="Reksadana">Reksadana</option>
-                <option value="Lain-lain">Lain-lain</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">Dana (Rp) *</label>
-              <input id="coupleDanaInput" type="number" min="0" required placeholder="Contoh: 50000000"
-                class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">Catatan</label>
-              <input id="coupleNotesInput" type="text" placeholder="Opsional (mis. BCA / Bibit)"
-                class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-            </div>
-            <div class="flex items-end">
-              <button type="submit" class="w-full px-5 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white hover:bg-amber-800">
-                Simpan Dana
-              </button>
-            </div>
-          </form>
-        </section>
-
-        <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
-          <div class="p-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-medium text-stone-500">Daftar Budget Pasangan</span>
-            <div class="flex flex-wrap gap-2">
-              <select id="filterCoupleKategori" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-                <option value="all">Semua Kategori</option>
-                <option value="Pria">Pria</option>
-                <option value="Wanita">Wanita</option>
-              </select>
-              <select id="filterCoupleSumber" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-                <option value="all">Semua Sumber Kantong</option>
-                <option value="Saham">Saham</option>
-                <option value="Tabungan">Tabungan</option>
-                <option value="Reksadana">Reksadana</option>
-                <option value="Lain-lain">Lain-lain</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-stone-50 text-stone-600 text-xs uppercase border-b border-stone-200">
-                <tr>
-                  <th class="px-4 py-3">Kategori</th>
-                  <th class="px-4 py-3">Sumber Kantong</th>
-                  <th class="px-4 py-3 text-right">Dana</th>
-                  <th class="px-4 py-3">Catatan</th>
-                  <th class="px-4 py-3 text-right">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="coupleBudgetTableBody" class="divide-y divide-stone-100"></tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-
+      <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-stone-50 text-stone-600 text-xs uppercase border-b border-stone-200">
+            <tr>
+              <th class="px-4 py-3">Pos Budget</th>
+              <th class="px-4 py-3 text-right">Estimasi</th>
+              <th class="px-4 py-3 text-right">Dibayar</th>
+              <th class="px-4 py-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="budgetTableBody" class="divide-y divide-stone-100"></tbody>
+        </table>
+      </section>
     </div>
 
   </main>
@@ -542,15 +369,8 @@
       }
     });
 
-    const API_URL = "https://script.google.com/macros/s/AKfycbxifp8FhRRw_qyGAH4j4fFXz43LOwAEvUybJXaSO4-vTm6dhbeGvoFJxn_21vanlUQ/exec";
-    const STORAGE_KEYS = {
-      tasks: "wgf_tasks_v1",
-      vendors: "wgf_vendors_v1",
-      budget: "wgf_budget_v1",
-      coupleBudget: "wgf_couple_budget_v1"
-    };
-
-    const GUEST_PAGE_SIZE = 10;
+    const API_URL = "https://script.google.com/macros/s/AKfycbxf73DxlGQM1E2kJWMYf-MR4GQG48EFA_XG5Mx3gcIAqPcweJir9keubljpuZEyF5E/exec";
+    const STORAGE_KEYS = { tasks: "wgf_tasks_v1", vendors: "wgf_vendors_v1", budget: "wgf_budget_v1" };
 
     function safeRead(key) {
       try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; }
@@ -559,43 +379,15 @@
       try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
     }
 
-    let activeTab = null;
-    let activeBudgetSub = "pos";
     let guests = [];
-    let guestPage = 1;
-    let showAllGuests = false;
-    let isGuestFormOpen = false;
+    let guestsLoaded = false;
     let tasks = safeRead(STORAGE_KEYS.tasks);
     let vendors = safeRead(STORAGE_KEYS.vendors);
     let budgetItems = safeRead(STORAGE_KEYS.budget);
-    let coupleBudgetItems = safeRead(STORAGE_KEYS.coupleBudget);
-    const loaded = { guests: false, tasks: false, vendors: false, budget: false, coupleBudget: false };
 
     const LABELS = { guests: "List Tamu", tasks: "List Task", vendors: "List Vendor", budget: "Budget" };
 
-    async function apiGet(sheetName) {
-      const res = await fetch(`${API_URL}?sheet=${encodeURIComponent(sheetName)}`, { method: "GET" });
-      const json = await res.json();
-      if (json.status !== "ok") throw new Error(json.message || "Gagal memuat");
-      return Array.isArray(json.data) ? json.data : [];
-    }
-
-    async function apiPost(sheetName, body) {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        body: JSON.stringify({ sheet: sheetName, ...body })
-      });
-      return await res.json();
-    }
-
-    function setGuestFormOpen(open) {
-      isGuestFormOpen = open;
-      document.getElementById("guestFormWrapper").classList.toggle("hidden", !open);
-      document.getElementById("toggleGuestFormBtn").classList.toggle("hidden", open);
-    }
-
     function goHome() {
-      activeTab = null;
       document.getElementById("home-menu").classList.remove("hidden");
       document.getElementById("subnav-bar").classList.add("hidden");
       document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
@@ -604,27 +396,9 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    function switchBudgetSub(sub) {
-      activeBudgetSub = sub === "couple" ? "couple" : "pos";
-      document.getElementById("budget-sub-pos").classList.toggle("hidden", activeBudgetSub !== "pos");
-      document.getElementById("budget-sub-couple").classList.toggle("hidden", activeBudgetSub !== "couple");
-
-      const posBtn = document.getElementById("subbtn-pos");
-      const coupleBtn = document.getElementById("subbtn-couple");
-      posBtn.className = activeBudgetSub === "pos"
-        ? "px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white shadow-sm transition"
-        : "px-4 py-2 text-sm font-semibold rounded-lg text-stone-700 hover:bg-white/70 transition";
-      coupleBtn.className = activeBudgetSub === "couple"
-        ? "px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white shadow-sm transition"
-        : "px-4 py-2 text-sm font-semibold rounded-lg text-stone-700 hover:bg-white/70 transition";
-
-      if (activeBudgetSub === "couple" && !loaded.coupleBudget) fetchCoupleBudget();
-    }
-
     function switchTab(tab) {
       const panel = document.getElementById("tab-" + tab);
       if (!panel) return;
-      activeTab = tab;
       document.getElementById("home-menu").classList.add("hidden");
       document.getElementById("subnav-bar").classList.remove("hidden");
       document.getElementById("activeMenuLabel").textContent = LABELS[tab] || "";
@@ -635,81 +409,24 @@
       document.getElementById("refreshBtn").classList.toggle("hidden", !isGuests);
       document.getElementById("exportBtn").classList.toggle("hidden", !isGuests);
 
-      if (tab === "guests" && !loaded.guests) fetchGuests();
-      if (tab === "tasks" && !loaded.tasks) fetchTasks();
-      if (tab === "vendors" && !loaded.vendors) fetchVendors();
-      if (tab === "budget") {
-        if (!loaded.budget) fetchBudget();
-        if (activeBudgetSub === "couple" && !loaded.coupleBudget) fetchCoupleBudget();
-      }
-
+      if (isGuests && !guestsLoaded) fetchGuests();
       window.scrollTo({ top: 0, behavior: "instant" });
-    }
-
-    function refreshActiveTab() {
-      if (activeTab === "tasks") return fetchTasks();
-      if (activeTab === "vendors") return fetchVendors();
-      if (activeTab === "budget") {
-        return activeBudgetSub === "couple" ? fetchCoupleBudget() : fetchBudget();
-      }
-      return fetchGuests();
     }
 
     document.querySelectorAll("[data-open-tab]").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.getAttribute("data-open-tab")));
     });
-    document.querySelectorAll("[data-budget-sub]").forEach(btn => {
-      btn.addEventListener("click", () => switchBudgetSub(btn.getAttribute("data-budget-sub")));
-    });
     document.getElementById("brandHomeBtn").addEventListener("click", goHome);
     document.getElementById("backHomeBtn").addEventListener("click", goHome);
-    document.getElementById("refreshBtn").addEventListener("click", refreshActiveTab);
+    document.getElementById("refreshBtn").addEventListener("click", fetchGuests);
     document.getElementById("exportBtn").addEventListener("click", exportCSV);
-
-    document.getElementById("toggleGuestFormBtn").addEventListener("click", () => {
-      resetForm();
-      setGuestFormOpen(true);
-      document.getElementById("guestName").focus();
-    });
-    document.getElementById("closeGuestFormBtn").addEventListener("click", () => {
-      resetForm();
-      setGuestFormOpen(false);
-    });
-    document.getElementById("cancelEditBtn").addEventListener("click", () => {
-      resetForm();
-      setGuestFormOpen(false);
-    });
-
-    document.getElementById("searchInput").addEventListener("input", () => { guestPage = 1; renderTable(); });
-    document.getElementById("filterCategory").addEventListener("change", () => { guestPage = 1; renderTable(); });
-    document.getElementById("filterLokasi").addEventListener("change", () => { guestPage = 1; renderTable(); });
-    document.getElementById("filterStatus").addEventListener("change", () => { guestPage = 1; renderTable(); });
-
-    document.getElementById("toggleShowAllBtn").addEventListener("click", () => {
-      showAllGuests = !showAllGuests;
-      guestPage = 1;
-      renderTable();
-    });
-    document.getElementById("prevPageBtn").addEventListener("click", () => {
-      if (guestPage > 1) { guestPage -= 1; renderTable(); }
-    });
-    document.getElementById("nextPageBtn").addEventListener("click", () => {
-      guestPage += 1;
-      renderTable();
-    });
-
-    document.getElementById("filterBudgetLokasi").addEventListener("change", renderBudget);
-    document.getElementById("filterCoupleKategori").addEventListener("change", renderCoupleBudget);
-    document.getElementById("filterCoupleSumber").addEventListener("change", renderCoupleBudget);
+    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+    document.getElementById("filterCategory").addEventListener("change", renderTable);
+    document.getElementById("filterLokasi").addEventListener("change", renderTable);
+    document.getElementById("filterStatus").addEventListener("change", renderTable);
 
     function formatRp(n) { return "Rp " + (Number(n) || 0).toLocaleString("id-ID"); }
-
-    function formatDiffRp(diff) {
-      const val = Number(diff) || 0;
-      if (val > 0) return "+" + formatRp(val);
-      if (val < 0) return "-" + formatRp(Math.abs(val));
-      return formatRp(0);
-    }
 
     function setSyncStatus(text, type = "neutral") {
       const el = document.getElementById("syncStatus");
@@ -721,13 +438,13 @@
       else el.className += "bg-stone-100 text-stone-600";
     }
 
-    // Guests
     async function fetchGuests() {
       setSyncStatus("Memuat...", "loading");
       try {
-        guests = await apiGet("Guests");
-        loaded.guests = true;
-        guestPage = 1;
+        const res = await fetch(API_URL, { method: "GET" });
+        const json = await res.json();
+        guests = Array.isArray(json.data) ? json.data : [];
+        guestsLoaded = true;
         setSyncStatus("Tersinkron", "ok");
         renderTable();
       } catch (err) {
@@ -735,7 +452,7 @@
         setSyncStatus("Gagal memuat", "error");
         document.getElementById("badgeGuests").textContent = "0";
         document.getElementById("guestTableBody").innerHTML =
-          `<tr><td colspan="7" class="px-4 py-8 text-center text-rose-600">Gagal mengambil data Guests dari Google Sheet.</td></tr>`;
+          `<tr><td colspan="7" class="px-4 py-8 text-center text-rose-600">Gagal mengambil data dari Google Sheet.</td></tr>`;
       }
     }
 
@@ -757,9 +474,9 @@
         notes: document.getElementById("guestNotes").value.trim()
       };
       try {
-        await apiPost("Guests", payload);
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+        await res.json();
         resetForm();
-        setGuestFormOpen(false);
         await fetchGuests();
       } catch {
         alert("Gagal menyimpan ke Google Sheet.");
@@ -774,7 +491,7 @@
       if (!confirm(`Hapus "${name}" dari daftar tamu?`)) return;
       setSyncStatus("Menghapus...", "loading");
       try {
-        await apiPost("Guests", { action: "delete", id: String(id) });
+        await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "delete", id: String(id) }) });
         await fetchGuests();
       } catch {
         alert("Gagal menghapus data.");
@@ -785,7 +502,6 @@
       const g = guests.find(item => String(item.id) === String(id));
       if (!g) return;
       switchTab("guests");
-      setGuestFormOpen(true);
       document.getElementById("guestId").value = g.id;
       document.getElementById("guestName").value = g.name || "";
       document.getElementById("guestPhone").value = g.phone || "";
@@ -797,14 +513,13 @@
       document.getElementById("formTitle").textContent = "Edit Tamu Undangan";
       document.getElementById("submitBtn").textContent = "Update ke Google Sheet";
       document.getElementById("cancelEditBtn").classList.remove("hidden");
-      document.getElementById("guestFormWrapper").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function resetForm() {
       document.getElementById("guestForm").reset();
       document.getElementById("guestId").value = "";
       document.getElementById("guestPax").value = 1;
-      document.getElementById("formTitle").textContent = "Daftar Tamu Undangan";
+      document.getElementById("formTitle").textContent = "Tambah Tamu Undangan";
       document.getElementById("submitBtn").textContent = "Simpan ke Google Sheet";
       document.getElementById("cancelEditBtn").classList.add("hidden");
     }
@@ -847,120 +562,38 @@
         (lok === "all" || g.lokasi === lok) &&
         (st === "all" || (g.rsvp_status || "pending") === st)
       );
-
-      const totalFiltered = filtered.length;
-      const totalPages = Math.max(1, Math.ceil(totalFiltered / GUEST_PAGE_SIZE));
-      if (guestPage > totalPages) guestPage = totalPages;
-
-      const startIdx = showAllGuests ? 0 : (guestPage - 1) * GUEST_PAGE_SIZE;
-      const pageItems = showAllGuests ? filtered : filtered.slice(startIdx, startIdx + GUEST_PAGE_SIZE);
-
       const tbody = document.getElementById("guestTableBody");
-      if (!pageItems.length) {
+      if (!filtered.length) {
         tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-10 text-center text-stone-400">Belum ada data tamu yang cocok.</td></tr>`;
-      } else {
-        tbody.innerHTML = pageItems.map(g => {
-          const wa = formatWALink(g.phone, g.name);
-          return `<tr class="hover:bg-stone-50">
-            <td class="px-4 py-3"><div class="font-semibold text-stone-900">${escapeHtml(g.name)}</div><div class="text-xs text-stone-500">${escapeHtml(g.phone || "-")}</div></td>
-            <td class="px-4 py-3">${escapeHtml(g.category || "Umum")}</td>
-            <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(g.lokasi || "-")}</td>
-            <td class="px-4 py-3 text-center font-medium">${Number(g.pax) || 1}</td>
-            <td class="px-4 py-3">${badgeStatus(g.rsvp_status)}</td>
-            <td class="px-4 py-3 text-xs text-stone-600">${escapeHtml(g.notes || "-")}</td>
-            <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
-              ${wa ? `<a href="${wa}" target="_blank" class="text-xs font-medium text-emerald-700 hover:underline">WA</a>` : ""}
-              <button type="button" onclick="editGuest('${escapeJs(g.id)}')" class="text-xs font-medium text-stone-700 hover:underline">Edit</button>
-              <button type="button" onclick="deleteGuest('${escapeJs(g.id)}', '${escapeJs(g.name)}')" class="text-xs font-medium text-rose-600 hover:underline">Hapus</button>
-            </td>
-          </tr>`;
-        }).join("");
+        return;
       }
-
-      const infoEl = document.getElementById("paginationInfo");
-      const showAllBtn = document.getElementById("toggleShowAllBtn");
-      const prevBtn = document.getElementById("prevPageBtn");
-      const nextBtn = document.getElementById("nextPageBtn");
-      const indicatorEl = document.getElementById("pageIndicator");
-
-      if (!totalFiltered) {
-        infoEl.textContent = "Menampilkan 0 data";
-      } else if (showAllGuests) {
-        infoEl.textContent = `Menampilkan semua ${totalFiltered} data`;
-      } else {
-        const endIdx = Math.min(totalFiltered, startIdx + GUEST_PAGE_SIZE);
-        infoEl.textContent = `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalFiltered} data`;
-      }
-
-      showAllBtn.textContent = showAllGuests ? "Tampilkan 10 / Hal" : "Tampilkan Semua";
-      prevBtn.disabled = showAllGuests || guestPage <= 1;
-      nextBtn.disabled = showAllGuests || guestPage >= totalPages;
-      indicatorEl.textContent = showAllGuests ? "Semua" : `${guestPage} / ${totalPages}`;
+      tbody.innerHTML = filtered.map(g => {
+        const wa = formatWALink(g.phone, g.name);
+        return `<tr class="hover:bg-stone-50">
+          <td class="px-4 py-3"><div class="font-semibold text-stone-900">${escapeHtml(g.name)}</div><div class="text-xs text-stone-500">${escapeHtml(g.phone || "-")}</div></td>
+          <td class="px-4 py-3">${escapeHtml(g.category || "Umum")}</td>
+          <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(g.lokasi || "-")}</td>
+          <td class="px-4 py-3 text-center font-medium">${Number(g.pax) || 1}</td>
+          <td class="px-4 py-3">${badgeStatus(g.rsvp_status)}</td>
+          <td class="px-4 py-3 text-xs text-stone-600">${escapeHtml(g.notes || "-")}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
+            ${wa ? `<a href="${wa}" target="_blank" class="text-xs font-medium text-emerald-700 hover:underline">WA</a>` : ""}
+            <button type="button" onclick="editGuest('${escapeJs(g.id)}')" class="text-xs font-medium text-stone-700 hover:underline">Edit</button>
+            <button type="button" onclick="deleteGuest('${escapeJs(g.id)}', '${escapeJs(g.name)}')" class="text-xs font-medium text-rose-600 hover:underline">Hapus</button>
+          </td>
+        </tr>`;
+      }).join("");
     }
 
-    // Tasks
-    async function fetchTasks() {
-      setSyncStatus("Memuat Tasks...", "loading");
-      try {
-        const rows = await apiGet("Tasks");
-        tasks = rows.map(r => ({
-          id: String(r.id),
-          title: String(r.title || ""),
-          lokasi: String(r.lokasi || "Subang"),
-          done: r.done === true || String(r.done).toLowerCase() === "true"
-        }));
-        loaded.tasks = true;
-        safeWrite(STORAGE_KEYS.tasks, tasks);
-        setSyncStatus("Tersinkron", "ok");
-      } catch {
-        setSyncStatus("Mode Lokal", "error");
-      }
-      renderTasks();
-    }
-
-    document.getElementById("taskForm").addEventListener("submit", async (e) => {
+    document.getElementById("taskForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const item = {
-        id: String(Date.now()),
-        title: document.getElementById("taskTitle").value.trim(),
-        lokasi: document.getElementById("taskLokasi").value,
-        done: false
-      };
-      tasks.unshift(item);
+      tasks.unshift({ id: Date.now(), title: document.getElementById("taskTitle").value.trim(), lokasi: document.getElementById("taskLokasi").value, done: false });
       safeWrite(STORAGE_KEYS.tasks, tasks);
       e.target.reset();
       renderTasks();
-      try {
-        setSyncStatus("Menyimpan...", "loading");
-        await apiPost("Tasks", { action: "upsert", ...item });
-        setSyncStatus("Tersinkron", "ok");
-      } catch { setSyncStatus("Gagal simpan", "error"); }
     });
-
-    async function toggleTask(id) {
-      const target = tasks.find(t => String(t.id) === String(id));
-      if (!target) return;
-      target.done = !target.done;
-      safeWrite(STORAGE_KEYS.tasks, tasks);
-      renderTasks();
-      try {
-        setSyncStatus("Menyimpan...", "loading");
-        await apiPost("Tasks", { action: "upsert", ...target });
-        setSyncStatus("Tersinkron", "ok");
-      } catch { setSyncStatus("Gagal simpan", "error"); }
-    }
-
-    async function deleteTask(id) {
-      tasks = tasks.filter(t => String(t.id) !== String(id));
-      safeWrite(STORAGE_KEYS.tasks, tasks);
-      renderTasks();
-      try {
-        setSyncStatus("Menghapus...", "loading");
-        await apiPost("Tasks", { action: "delete", id: String(id) });
-        setSyncStatus("Tersinkron", "ok");
-      } catch { setSyncStatus("Gagal hapus", "error"); }
-    }
-
+    function toggleTask(id) { tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t); safeWrite(STORAGE_KEYS.tasks, tasks); renderTasks(); }
+    function deleteTask(id) { tasks = tasks.filter(t => t.id !== id); safeWrite(STORAGE_KEYS.tasks, tasks); renderTasks(); }
     function renderTasks() {
       const doneCount = tasks.filter(t => t.done).length;
       document.getElementById("badgeTasks").textContent = `${doneCount}/${tasks.length}`;
@@ -968,70 +601,30 @@
       if (!tasks.length) { el.innerHTML = `<div class="p-8 text-center text-sm text-stone-400">Belum ada task.</div>`; return; }
       el.innerHTML = tasks.map(t => `<div class="p-4 flex items-center justify-between gap-3">
         <label class="flex items-center gap-3 cursor-pointer">
-          <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask('${escapeJs(t.id)}')" class="w-4 h-4 rounded" />
+          <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})" class="w-4 h-4 rounded" />
           <span class="${t.done ? "line-through text-stone-400" : "text-stone-900 font-medium"} text-sm">${escapeHtml(t.title)}</span>
           <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">${escapeHtml(t.lokasi)}</span>
         </label>
-        <button type="button" onclick="deleteTask('${escapeJs(t.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>
+        <button type="button" onclick="deleteTask(${t.id})" class="text-xs text-rose-600 hover:underline">Hapus</button>
       </div>`).join("");
     }
 
-    // Vendors
-    async function fetchVendors() {
-      setSyncStatus("Memuat Vendors...", "loading");
-      try {
-        const rows = await apiGet("Vendors");
-        vendors = rows.map(r => ({
-          id: String(r.id),
-          name: String(r.name || ""),
-          category: String(r.category || ""),
-          lokasi: String(r.lokasi || "Subang"),
-          status: String(r.status || "Survey"),
-          phone: String(r.phone || ""),
-          notes: String(r.notes || "")
-        }));
-        loaded.vendors = true;
-        safeWrite(STORAGE_KEYS.vendors, vendors);
-        setSyncStatus("Tersinkron", "ok");
-      } catch {
-        setSyncStatus("Mode Lokal", "error");
-      }
-      renderVendors();
-    }
-
-    document.getElementById("vendorForm").addEventListener("submit", async (e) => {
+    document.getElementById("vendorForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const item = {
-        id: String(Date.now()),
+      vendors.unshift({
+        id: Date.now(),
         name: document.getElementById("vendorName").value.trim(),
         category: document.getElementById("vendorCategory").value.trim(),
         lokasi: document.getElementById("vendorLokasi").value,
         status: document.getElementById("vendorStatus").value,
         phone: document.getElementById("vendorPhone").value.trim(),
         notes: document.getElementById("vendorNotes").value.trim()
-      };
-      vendors.unshift(item);
+      });
       safeWrite(STORAGE_KEYS.vendors, vendors);
       e.target.reset();
       renderVendors();
-      try {
-        setSyncStatus("Menyimpan...", "loading");
-        await apiPost("Vendors", { action: "upsert", ...item });
-        setSyncStatus("Tersinkron", "ok");
-      } catch { setSyncStatus("Gagal simpan", "error"); }
     });
-
-    async function deleteVendor(id) {
-      vendors = vendors.filter(v => String(v.id) !== String(id));
-      safeWrite(STORAGE_KEYS.vendors, vendors);
-      renderVendors();
-      try {
-        setSyncStatus("Menghapus...", "loading");
-        await apiPost("Vendors", { action: "delete", id: String(id) });
-        setSyncStatus("Tersinkron", "ok");
-      } catch { setSyncStatus("Gagal hapus", "error"); }
-    }
-
+    function deleteVendor(id) { vendors = vendors.filter(v => v.id !== id); safeWrite(STORAGE_KEYS.vendors, vendors); renderVendors(); }
     function renderVendors() {
       document.getElementById("badgeVendors").textContent = vendors.length;
       const tbody = document.getElementById("vendorTableBody");
@@ -1042,211 +635,39 @@
         <td class="px-4 py-3">${escapeHtml(v.lokasi)}</td>
         <td class="px-4 py-3"><span class="px-2 py-0.5 text-xs rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(v.status)}</span></td>
         <td class="px-4 py-3 text-xs text-stone-600">${escapeHtml(v.notes || "-")}</td>
-        <td class="px-4 py-3 text-right"><button type="button" onclick="deleteVendor('${escapeJs(v.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
+        <td class="px-4 py-3 text-right"><button type="button" onclick="deleteVendor(${v.id})" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
       </tr>`).join("");
     }
 
-    // Budget - Sub-menu 1: Pos Budget
-    async function fetchBudget() {
-      setSyncStatus("Memuat Budget...", "loading");
-      try {
-        const rows = await apiGet("Budget");
-        budgetItems = rows.map(r => ({
-          id: String(r.id),
-          name: String(r.name || ""),
-          lokasi: String(r.lokasi || "Subang"),
-          est: Number(r.est) || 0,
-          actual: Number(r.actual) || 0,
-          paid: Number(r.paid) || 0
-        }));
-        loaded.budget = true;
-        safeWrite(STORAGE_KEYS.budget, budgetItems);
-        setSyncStatus("Tersinkron", "ok");
-      } catch {
-        setSyncStatus("Mode Lokal", "error");
-      }
-      renderBudget();
-    }
-
-    document.getElementById("budgetForm").addEventListener("submit", async (e) => {
+    document.getElementById("budgetForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const item = {
-        id: String(Date.now()),
+      budgetItems.unshift({
+        id: Date.now(),
         name: document.getElementById("budgetName").value.trim(),
-        lokasi: document.getElementById("budgetLokasi").value,
         est: Number(document.getElementById("budgetEstInput").value) || 0,
-        actual: Number(document.getElementById("budgetActualInput").value) || 0,
         paid: Number(document.getElementById("budgetPaidInput").value) || 0
-      };
-      budgetItems.unshift(item);
+      });
       safeWrite(STORAGE_KEYS.budget, budgetItems);
       e.target.reset();
-      document.getElementById("budgetActualInput").value = 0;
       document.getElementById("budgetPaidInput").value = 0;
       renderBudget();
-      try {
-        setSyncStatus("Menyimpan...", "loading");
-        await apiPost("Budget", { action: "upsert", ...item });
-        setSyncStatus("Tersinkron", "ok");
-      } catch { setSyncStatus("Gagal simpan", "error"); }
     });
-
-    async function deleteBudget(id) {
-      budgetItems = budgetItems.filter(b => String(b.id) !== String(id));
-      safeWrite(STORAGE_KEYS.budget, budgetItems);
-      renderBudget();
-      try {
-        setSyncStatus("Menghapus...", "loading");
-        await apiPost("Budget", { action: "delete", id: String(id) });
-        setSyncStatus("Tersinkron", "ok");
-      } catch { setSyncStatus("Gagal hapus", "error"); }
-    }
-
+    function deleteBudget(id) { budgetItems = budgetItems.filter(b => b.id !== id); safeWrite(STORAGE_KEYS.budget, budgetItems); renderBudget(); }
     function renderBudget() {
-      const lokFilter = document.getElementById("filterBudgetLokasi").value;
-      const filtered = budgetItems.filter(b => lokFilter === "all" || (b.lokasi || "Subang") === lokFilter);
-
-      const est = filtered.reduce((s, b) => s + (Number(b.est) || 0), 0);
-      const actual = filtered.reduce((s, b) => s + (Number(b.actual) || 0), 0);
-      const paid = filtered.reduce((s, b) => s + (Number(b.paid) || 0), 0);
-      const diff = actual - est;
-
+      const est = budgetItems.reduce((s, b) => s + (Number(b.est) || 0), 0);
+      const paid = budgetItems.reduce((s, b) => s + (Number(b.paid) || 0), 0);
       document.getElementById("budgetEst").textContent = formatRp(est);
-      document.getElementById("budgetActual").textContent = formatRp(actual);
       document.getElementById("budgetPaid").textContent = formatRp(paid);
-
-      const diffEl = document.getElementById("budgetDiff");
-      const noteEl = document.getElementById("budgetDiffNote");
-      diffEl.textContent = formatDiffRp(diff);
-      if (diff > 0) {
-        diffEl.className = "text-xl font-bold text-rose-700 mt-1";
-        noteEl.textContent = "Over budget dari estimasi";
-      } else if (diff < 0) {
-        diffEl.className = "text-xl font-bold text-emerald-700 mt-1";
-        noteEl.textContent = "Hemat dari estimasi";
-      } else {
-        diffEl.className = "text-xl font-bold text-stone-700 mt-1";
-        noteEl.textContent = "Sesuai estimasi";
-      }
-
-      const allEst = budgetItems.reduce((s, b) => s + (Number(b.est) || 0), 0);
-      document.getElementById("badgeBudget").textContent = formatRp(allEst);
-
+      document.getElementById("budgetRem").textContent = formatRp(est - paid);
+      document.getElementById("badgeBudget").textContent = formatRp(est);
       const tbody = document.getElementById("budgetTableBody");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-stone-400">Belum ada pos budget.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(b => {
-        const bEst = Number(b.est) || 0;
-        const bAct = Number(b.actual) || 0;
-        const bPaid = Number(b.paid) || 0;
-        const bDiff = bAct - bEst;
-        const diffCls = bDiff > 0 ? "text-rose-700" : bDiff < 0 ? "text-emerald-700" : "text-stone-600";
-
-        return `<tr class="hover:bg-stone-50">
-          <td class="px-4 py-3 font-medium">${escapeHtml(b.name)}</td>
-          <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(b.lokasi || "Subang")}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap">${formatRp(bEst)}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap">${formatRp(bAct)}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap font-semibold ${diffCls}">${formatDiffRp(bDiff)}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap text-amber-700 font-medium">${formatRp(bPaid)}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap">
-            <button type="button" onclick="deleteBudget('${escapeJs(b.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>
-          </td>
-        </tr>`;
-      }).join("");
-    }
-
-    // Budget - Sub-menu 2: Budget Pasangan
-    async function fetchCoupleBudget() {
-      setSyncStatus("Memuat Budget Pasangan...", "loading");
-      try {
-        const rows = await apiGet("CoupleBudget");
-        coupleBudgetItems = rows.map(r => ({
-          id: String(r.id),
-          kategori: String(r.kategori || "Pria"),
-          sumber_kantong: String(r.sumber_kantong || "Tabungan"),
-          dana: Number(r.dana) || 0,
-          notes: String(r.notes || "")
-        }));
-        loaded.coupleBudget = true;
-        safeWrite(STORAGE_KEYS.coupleBudget, coupleBudgetItems);
-        setSyncStatus("Tersinkron", "ok");
-      } catch {
-        setSyncStatus("Mode Lokal", "error");
-      }
-      renderCoupleBudget();
-    }
-
-    document.getElementById("coupleBudgetForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const item = {
-        id: String(Date.now()),
-        kategori: document.getElementById("coupleKategori").value,
-        sumber_kantong: document.getElementById("coupleSumber").value,
-        dana: Number(document.getElementById("coupleDanaInput").value) || 0,
-        notes: document.getElementById("coupleNotesInput").value.trim()
-      };
-      coupleBudgetItems.unshift(item);
-      safeWrite(STORAGE_KEYS.coupleBudget, coupleBudgetItems);
-      e.target.reset();
-      renderCoupleBudget();
-      try {
-        setSyncStatus("Menyimpan...", "loading");
-        await apiPost("CoupleBudget", { action: "upsert", ...item });
-        setSyncStatus("Tersinkron", "ok");
-      } catch { setSyncStatus("Gagal simpan", "error"); }
-    });
-
-    async function deleteCoupleBudget(id) {
-      coupleBudgetItems = coupleBudgetItems.filter(b => String(b.id) !== String(id));
-      safeWrite(STORAGE_KEYS.coupleBudget, coupleBudgetItems);
-      renderCoupleBudget();
-      try {
-        setSyncStatus("Menghapus...", "loading");
-        await apiPost("CoupleBudget", { action: "delete", id: String(id) });
-        setSyncStatus("Tersinkron", "ok");
-      } catch { setSyncStatus("Gagal hapus", "error"); }
-    }
-
-    function renderCoupleBudget() {
-      const katFilter = document.getElementById("filterCoupleKategori").value;
-      const sumFilter = document.getElementById("filterCoupleSumber").value;
-      const filtered = coupleBudgetItems.filter(b =>
-        (katFilter === "all" || b.kategori === katFilter) &&
-        (sumFilter === "all" || b.sumber_kantong === sumFilter)
-      );
-
-      const totalDana = filtered.reduce((s, b) => s + (Number(b.dana) || 0), 0);
-      const totalPria = filtered.filter(b => b.kategori === "Pria").reduce((s, b) => s + (Number(b.dana) || 0), 0);
-      const totalWanita = filtered.filter(b => b.kategori === "Wanita").reduce((s, b) => s + (Number(b.dana) || 0), 0);
-
-      document.getElementById("coupleTotalDana").textContent = formatRp(totalDana);
-      document.getElementById("coupleTotalPria").textContent = formatRp(totalPria);
-      document.getElementById("coupleTotalWanita").textContent = formatRp(totalWanita);
-
-      const tbody = document.getElementById("coupleBudgetTableBody");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-stone-400">Belum ada data budget pasangan.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(b => {
-        const katBadge = b.kategori === "Wanita"
-          ? `<span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-rose-50 text-rose-700 border border-rose-200">Wanita</span>`
-          : `<span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-sky-50 text-sky-700 border border-sky-200">Pria</span>`;
-        return `<tr class="hover:bg-stone-50">
-          <td class="px-4 py-3 whitespace-nowrap">${katBadge}</td>
-          <td class="px-4 py-3 whitespace-nowrap font-medium">${escapeHtml(b.sumber_kantong)}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap font-semibold text-stone-900">${formatRp(b.dana)}</td>
-          <td class="px-4 py-3 text-xs text-stone-600">${escapeHtml(b.notes || "-")}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap">
-            <button type="button" onclick="deleteCoupleBudget('${escapeJs(b.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>
-          </td>
-        </tr>`;
-      }).join("");
+      if (!budgetItems.length) { tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-stone-400">Belum ada pos budget.</td></tr>`; return; }
+      tbody.innerHTML = budgetItems.map(b => `<tr class="hover:bg-stone-50">
+        <td class="px-4 py-3 font-medium">${escapeHtml(b.name)}</td>
+        <td class="px-4 py-3 text-right">${formatRp(b.est)}</td>
+        <td class="px-4 py-3 text-right text-amber-700 font-medium">${formatRp(b.paid)}</td>
+        <td class="px-4 py-3 text-right"><button type="button" onclick="deleteBudget(${b.id})" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
+      </tr>`).join("");
     }
 
     function exportCSV() {
@@ -1266,7 +687,6 @@
     renderTasks();
     renderVendors();
     renderBudget();
-    renderCoupleBudget();
   </script>
 </body>
 </html>
