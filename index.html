@@ -1,3 +1,13 @@
+Siap! Tampilan **Menu 01: List Tamu** (khususnya list HP + detail `>`) sekarang dibuat lebih serasi dengan **search bar kapsul**, **tombol filter hijau botol**, dan **FAB *liquid glass***:
+
+* **Kartu/baris HP serasi:** *soft ivory/warm white*, border tipis `stone-200`, *hover* halus, serta *chevron* `>` di dalam lingkaran kecil lembut yang berputar halus saat dibuka.
+* **Badge status & pax lebih rapi:** `pending` pakai *pill* *warm amber/stone*, `Hadir` pakai *emerald* lembut, `Tidak Hadir` pakai *rose* lembut, dan `pax` tampil tegas dengan *tabular-nums*.
+* **Panel detail expand:** latar `stone-50/90` dengan *chip* info WhatsApp & catatan, plus tombol aksi (`WA`, `Edit`, `Hapus`) yang proporsional.
+* **Konsistensi menu lain:** *card* menu awal, *subnav*, *stat cards*, *form*, *popover filter*, dan *pagination* juga dirapikan agar satu bahasa visual.
+
+### `index.html` Lengkap (Siap Pakai)
+
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -14,6 +24,9 @@
     }
     .font-serif-title {
       font-family: 'Playfair Display', serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
     /* Floating Liquid Glass Capsule Button */
     .liquid-glass-fab {
@@ -65,32 +78,44 @@
     .liquid-glass-fab:active {
       transform: translateX(-50%) scale(0.95);
     }
+    /* Search & Filter bar harmony */
+    .search-pill {
+      border: 1px solid rgba(120, 113, 108, 0.38);
+      box-shadow: 0 2px 10px -4px rgba(28, 25, 23, 0.08);
+    }
+    .search-pill:focus-within {
+      border-color: #15803d;
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+    }
+    .filter-circle-btn {
+      box-shadow: 0 4px 12px -4px rgba(21, 128, 61, 0.28);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="bg-white border-b border-stone-200 sticky top-0 z-20">
+  <header class="bg-white/95 backdrop-blur border-b border-stone-200/90 sticky top-0 z-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-      <button type="button" id="brandHomeBtn" class="text-left">
-        <h1 class="font-serif-title text-2xl sm:text-3xl font-semibold text-stone-900">Wedding Planner G&F</h1>
+      <button type="button" id="brandHomeBtn" class="text-left group">
+        <h1 class="font-serif-title text-2xl sm:text-3xl font-semibold text-stone-900 group-hover:text-emerald-900 transition">Wedding Planner G&F</h1>
         <p class="text-xs sm:text-sm text-stone-500">Pilih menu untuk membuka halaman</p>
       </button>
       <div class="flex items-center gap-2">
         <span id="syncStatus" class="text-xs font-medium px-3 py-1.5 rounded-full bg-stone-100 text-stone-600">
           Siap
         </span>
-        <button id="refreshBtn" type="button" class="hidden text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 transition">
+        <button id="refreshBtn" type="button" class="hidden text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full border border-stone-300 bg-white hover:bg-stone-50 transition">
           Refresh
         </button>
-        <button id="exportBtn" type="button" class="hidden text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-stone-900 text-white hover:bg-stone-800 transition">
+        <button id="exportBtn" type="button" class="hidden text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full bg-stone-900 text-white hover:bg-stone-800 transition">
           Export CSV
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 mt-8 space-y-6 flex-1 pb-24">
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 mt-7 space-y-5 flex-1 pb-24">
 
     <!-- Banner error JS (kalau ada) -->
     <div id="jsErrorBox" class="hidden rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-800"></div>
@@ -99,40 +124,40 @@
     <section id="home-menu" aria-label="Menu Utama" class="py-2">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
         <button type="button" data-open-tab="guests"
-          class="text-left rounded-2xl p-6 border-2 border-stone-900 bg-stone-900 text-white shadow-sm transition active:scale-[0.99]">
+          class="text-left rounded-2xl p-6 border-2 border-stone-900 bg-stone-900 text-white shadow-sm hover:shadow-md transition active:scale-[0.99]">
           <div class="flex items-center justify-between">
             <span class="text-xs uppercase tracking-wider text-stone-300 font-semibold">Menu 01</span>
-            <span id="badgeGuests" class="text-xs px-2.5 py-0.5 rounded-full bg-white/15 text-white">-</span>
+            <span id="badgeGuests" class="text-xs px-2.5 py-0.5 rounded-full bg-white/15 text-white tabular-nums">-</span>
           </div>
           <div class="font-serif-title text-2xl font-semibold mt-3">List Tamu</div>
           <p class="text-xs text-stone-300 mt-1">RSVP, lokasi & WhatsApp (Google Sheets)</p>
         </button>
 
         <button type="button" data-open-tab="tasks"
-          class="text-left rounded-2xl p-6 border-2 border-sky-500 bg-sky-50 text-sky-950 shadow-sm transition active:scale-[0.99]">
+          class="text-left rounded-2xl p-6 border-2 border-sky-500/80 bg-sky-50 text-sky-950 shadow-sm hover:shadow-md transition active:scale-[0.99]">
           <div class="flex items-center justify-between">
             <span class="text-xs uppercase tracking-wider text-sky-700 font-semibold">Menu 02</span>
-            <span id="badgeTasks" class="text-xs px-2.5 py-0.5 rounded-full bg-sky-200 text-sky-950">0/0</span>
+            <span id="badgeTasks" class="text-xs px-2.5 py-0.5 rounded-full bg-sky-200/80 text-sky-950 tabular-nums">0/0</span>
           </div>
           <div class="font-serif-title text-2xl font-semibold mt-3">List Task</div>
           <p class="text-xs text-sky-800 mt-1">Checklist persiapan acara (Google Sheets)</p>
         </button>
 
         <button type="button" data-open-tab="vendors"
-          class="text-left rounded-2xl p-6 border-2 border-emerald-500 bg-emerald-50 text-emerald-950 shadow-sm transition active:scale-[0.99]">
+          class="text-left rounded-2xl p-6 border-2 border-emerald-600/80 bg-emerald-50 text-emerald-950 shadow-sm hover:shadow-md transition active:scale-[0.99]">
           <div class="flex items-center justify-between">
             <span class="text-xs uppercase tracking-wider text-emerald-700 font-semibold">Menu 03</span>
-            <span id="badgeVendors" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950">0</span>
+            <span id="badgeVendors" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-200/80 text-emerald-950 tabular-nums">0</span>
           </div>
           <div class="font-serif-title text-2xl font-semibold mt-3">List Vendor</div>
           <p class="text-xs text-emerald-800 mt-1">Kontrak, DP & PIC vendor (Google Sheets)</p>
         </button>
 
         <button type="button" data-open-tab="budget"
-          class="text-left rounded-2xl p-6 border-2 border-amber-500 bg-amber-50 text-amber-950 shadow-sm transition active:scale-[0.99]">
+          class="text-left rounded-2xl p-6 border-2 border-amber-500/80 bg-amber-50 text-amber-950 shadow-sm hover:shadow-md transition active:scale-[0.99]">
           <div class="flex items-center justify-between">
             <span class="text-xs uppercase tracking-wider text-amber-700 font-semibold">Menu 04</span>
-            <span id="badgeBudget" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950">Rp 0</span>
+            <span id="badgeBudget" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-950 tabular-nums">Rp 0</span>
           </div>
           <div class="font-serif-title text-2xl font-semibold mt-3">Budget</div>
           <p class="text-xs text-amber-800 mt-1">Pos budget & budget pasangan</p>
@@ -143,35 +168,35 @@
     <!-- Bar Kembali ke Menu -->
     <div id="subnav-bar" class="hidden flex items-center justify-between">
       <button type="button" id="backHomeBtn"
-        class="text-sm font-medium px-4 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 transition">
+        class="text-sm font-medium px-4 py-2 rounded-full border border-stone-300/90 bg-white hover:bg-stone-50 shadow-xs transition">
         ← Kembali ke Menu
       </button>
       <span id="activeMenuLabel" class="text-xs font-semibold uppercase tracking-wider text-stone-500"></span>
     </div>
 
     <!-- ================= TAB 1: LIST TAMU ================= -->
-    <div id="tab-guests" class="tab-panel hidden space-y-6">
+    <div id="tab-guests" class="tab-panel hidden space-y-5">
       <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+        <div class="bg-white border border-stone-200/90 rounded-2xl p-4 shadow-xs">
           <p class="text-xs text-stone-500 font-medium">Total Undangan</p>
-          <p id="statTotal" class="text-2xl font-bold text-stone-900 mt-1">0</p>
+          <p id="statTotal" class="text-2xl font-bold text-stone-900 mt-1 tabular-nums">0</p>
         </div>
-        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+        <div class="bg-white border border-stone-200/90 rounded-2xl p-4 shadow-xs">
           <p class="text-xs text-stone-500 font-medium">Total Pax</p>
-          <p id="statPax" class="text-2xl font-bold text-stone-900 mt-1">0</p>
+          <p id="statPax" class="text-2xl font-bold text-stone-900 mt-1 tabular-nums">0</p>
         </div>
-        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+        <div class="bg-white border border-emerald-200/80 rounded-2xl p-4 shadow-xs">
           <p class="text-xs text-emerald-700 font-medium">Hadir (Pax)</p>
-          <p id="statConfirmed" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
+          <p id="statConfirmed" class="text-2xl font-bold text-emerald-700 mt-1 tabular-nums">0</p>
         </div>
-        <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+        <div class="bg-white border border-amber-200/80 rounded-2xl p-4 shadow-xs">
           <p class="text-xs text-amber-700 font-medium">Pending</p>
-          <p id="statPending" class="text-2xl font-bold text-amber-700 mt-1">0</p>
+          <p id="statPending" class="text-2xl font-bold text-amber-700 mt-1 tabular-nums">0</p>
         </div>
       </section>
 
       <!-- Form Tambah / Edit Tamu (Default: Hide, dibuka lewat tombol melayang bawah) -->
-      <section id="guestFormSection" class="hidden bg-white border border-stone-200 rounded-xl p-4 sm:p-5 shadow-sm">
+      <section id="guestFormSection" class="hidden bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-sm">
         <div class="flex items-center justify-between gap-3 mb-4">
           <h2 id="formTitle" class="font-serif-title text-lg font-semibold text-stone-900">Tambah Tamu Undangan</h2>
           <button id="cancelEditBtn" type="button" class="text-xs text-stone-500 hover:text-stone-800 underline whitespace-nowrap">
@@ -183,16 +208,16 @@
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">Nama Tamu *</label>
             <input id="guestName" type="text" required placeholder="Contoh: Budi Santoso"
-              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+              class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-xl focus:outline-none focus:border-emerald-700" />
           </div>
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">No. WhatsApp</label>
             <input id="guestPhone" type="tel" placeholder="081234567890"
-              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+              class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-xl focus:outline-none focus:border-emerald-700" />
           </div>
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">Kategori</label>
-            <select id="guestCategory" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            <select id="guestCategory" class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-xl bg-white focus:outline-none focus:border-emerald-700">
               <option value="Keluarga Pria">Keluarga Pria</option>
               <option value="Keluarga Wanita">Keluarga Wanita</option>
               <option value="Teman Pria">Teman Pria</option>
@@ -204,7 +229,7 @@
           </div>
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">Lokasi</label>
-            <select id="guestLokasi" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            <select id="guestLokasi" class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-xl bg-white focus:outline-none focus:border-emerald-700">
               <option value="Subang">Subang</option>
               <option value="Jember">Jember</option>
               <option value="Subang/Jember">Subang/Jember</option>
@@ -213,11 +238,11 @@
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">Jumlah Orang (Pax)</label>
             <input id="guestPax" type="number" min="1" value="1"
-              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+              class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-xl focus:outline-none focus:border-emerald-700" />
           </div>
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">Status RSVP</label>
-            <select id="guestStatus" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            <select id="guestStatus" class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-xl bg-white focus:outline-none focus:border-emerald-700">
               <option value="pending">Pending</option>
               <option value="confirmed">Hadir</option>
               <option value="declined">Tidak Hadir</option>
@@ -226,37 +251,37 @@
           <div class="sm:col-span-2 lg:col-span-3">
             <label class="block text-xs font-medium text-stone-600 mb-1">Catatan</label>
             <input id="guestNotes" type="text" placeholder="Meja 1 / alergi makanan"
-              class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+              class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-xl focus:outline-none focus:border-emerald-700" />
           </div>
           <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap justify-end gap-2 pt-1">
             <button id="closeGuestFormBtn" type="button"
-              class="px-4 py-2.5 text-sm font-medium rounded-lg border border-stone-300 bg-white hover:bg-stone-50 transition">
+              class="px-4 py-2.5 text-sm font-medium rounded-full border border-stone-300 bg-white hover:bg-stone-50 transition">
               Batal
             </button>
             <button id="submitBtn" type="submit"
-              class="w-full sm:w-auto px-6 py-2.5 text-sm font-semibold rounded-lg bg-stone-900 text-white hover:bg-stone-800 transition disabled:opacity-50">
+              class="w-full sm:w-auto px-6 py-2.5 text-sm font-semibold rounded-full bg-stone-900 text-white hover:bg-stone-800 transition disabled:opacity-50">
               Simpan ke Google Sheet
             </button>
           </div>
         </form>
       </section>
 
-      <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-visible">
+      <section class="bg-white border border-stone-200/90 rounded-2xl shadow-sm overflow-visible">
         <!-- Search Kapsul + Tombol Filter Bulat -->
-        <div class="p-4 border-b border-stone-200 relative">
+        <div class="p-4 border-b border-stone-200/80 relative bg-[#fcfbf9] rounded-t-2xl">
           <div class="flex items-center gap-2.5">
-            <div class="relative flex-1">
+            <div class="search-pill relative flex-1 rounded-full bg-white transition">
               <svg class="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
               <input id="searchInput" type="text" placeholder="Cari nama, WA, lokasi, atau catatan..."
-                class="w-full pl-10 pr-4 py-2.5 text-sm border border-stone-400/80 rounded-full bg-white focus:outline-none focus:border-emerald-700 transition" />
+                class="w-full pl-10 pr-4 py-2.5 text-sm rounded-full bg-transparent focus:outline-none text-stone-800 placeholder:text-stone-400" />
             </div>
 
             <button id="toggleFilterPopoverBtn" type="button" aria-expanded="false" aria-label="Filter tamu"
-              class="relative shrink-0 w-11 h-11 rounded-full border-2 border-emerald-700 text-emerald-700 bg-white hover:bg-emerald-50 flex items-center justify-center transition">
+              class="filter-circle-btn relative shrink-0 w-11 h-11 rounded-full border-2 border-emerald-700 text-emerald-700 bg-white hover:bg-emerald-50 flex items-center justify-center transition active:scale-95">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                 <line x1="4" y1="7" x2="20" y2="7"></line>
                 <circle cx="9" cy="7" r="2.2" fill="currentColor"></circle>
@@ -272,16 +297,16 @@
 
           <!-- Popover Filter -->
           <div id="filterPopover"
-            class="hidden mt-3 sm:mt-0 sm:absolute sm:right-4 sm:top-[68px] z-20 w-full sm:w-80 bg-white border border-stone-200 rounded-2xl shadow-lg p-4 space-y-3">
+            class="hidden mt-3 sm:mt-0 sm:absolute sm:right-4 sm:top-[68px] z-20 w-full sm:w-80 bg-white border border-stone-200 rounded-2xl shadow-xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Filter Tamu</span>
-              <button id="resetGuestFiltersBtn" type="button" class="text-xs font-medium text-emerald-700 hover:underline">
+              <button id="resetGuestFiltersBtn" type="button" class="text-xs font-semibold text-emerald-700 hover:underline">
                 Reset
               </button>
             </div>
             <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">Kategori</label>
-              <select id="filterCategory" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <select id="filterCategory" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
                 <option value="all">Semua Kategori</option>
                 <option value="Keluarga Pria">Keluarga Pria</option>
                 <option value="Keluarga Wanita">Keluarga Wanita</option>
@@ -294,7 +319,7 @@
             </div>
             <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">Lokasi</label>
-              <select id="filterLokasi" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <select id="filterLokasi" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
                 <option value="all">Semua Lokasi</option>
                 <option value="Subang">Subang</option>
                 <option value="Jember">Jember</option>
@@ -303,7 +328,7 @@
             </div>
             <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">Status RSVP</label>
-              <select id="filterStatus" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <select id="filterStatus" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
                 <option value="all">Semua Status</option>
                 <option value="pending">Pending</option>
                 <option value="confirmed">Hadir</option>
@@ -314,8 +339,8 @@
         </div>
 
         <!-- Mobile Compact List (HP < 640px, klik > untuk detail) -->
-        <div id="guestMobileList" class="sm:hidden divide-y divide-stone-100">
-          <div class="px-4 py-10 text-center text-sm text-stone-400">
+        <div id="guestMobileList" class="sm:hidden p-2.5 space-y-2 bg-[#faf8f5]/60">
+          <div class="px-4 py-10 text-center text-sm text-stone-400 bg-white rounded-2xl border border-stone-200/80">
             Klik Refresh untuk memuat data dari Google Sheets.
           </div>
         </div>
@@ -343,20 +368,20 @@
         </div>
 
         <!-- Pagination Bar -->
-        <div id="guestPagination" class="px-4 py-3 border-t border-stone-200 bg-stone-50 rounded-b-xl flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-          <div id="paginationInfo" class="text-stone-600">Menampilkan 0 data</div>
+        <div id="guestPagination" class="px-4 py-3 border-t border-stone-200/80 bg-[#fcfbf9] rounded-b-2xl flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <div id="paginationInfo" class="text-stone-600 tabular-nums">Menampilkan 0 data</div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="toggleShowAllBtn" type="button"
-              class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 font-medium transition">
+              class="px-3.5 py-1.5 rounded-full border border-stone-300 bg-white hover:bg-stone-100 font-medium transition">
               Tampilkan Semua
             </button>
             <button id="prevPageBtn" type="button"
-              class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 disabled:opacity-40 transition">
+              class="px-3 py-1.5 rounded-full border border-stone-300 bg-white hover:bg-stone-100 disabled:opacity-40 transition">
               Prev
             </button>
-            <span id="pageIndicator" class="px-2 font-medium text-stone-700">1 / 1</span>
+            <span id="pageIndicator" class="px-2 font-medium text-stone-700 tabular-nums">1 / 1</span>
             <button id="nextPageBtn" type="button"
-              class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 disabled:opacity-40 transition">
+              class="px-3 py-1.5 rounded-full border border-stone-300 bg-white hover:bg-stone-100 disabled:opacity-40 transition">
               Next →
             </button>
           </div>
@@ -366,56 +391,56 @@
 
     <!-- ================= TAB 2: LIST TASK ================= -->
     <div id="tab-tasks" class="tab-panel hidden space-y-6">
-      <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <section class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
         <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Task Persiapan</h2>
         <form id="taskForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input id="taskTitle" type="text" required placeholder="Contoh: Booking gedung akad"
-            class="sm:col-span-2 px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            class="sm:col-span-2 px-3.5 py-2 text-sm border border-stone-300 rounded-xl" />
           <div class="flex gap-2">
-            <select id="taskLokasi" class="flex-1 px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            <select id="taskLokasi" class="flex-1 px-3.5 py-2 text-sm border border-stone-300 rounded-xl bg-white">
               <option value="Subang">Subang</option>
               <option value="Jember">Jember</option>
               <option value="Subang/Jember">Subang/Jember</option>
             </select>
-            <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-sky-700 text-white hover:bg-sky-800">
+            <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-full bg-sky-700 text-white hover:bg-sky-800">
               Tambah
             </button>
           </div>
         </form>
       </section>
-      <section class="bg-white border border-stone-200 rounded-xl shadow-sm divide-y divide-stone-100" id="taskList"></section>
+      <section class="bg-white border border-stone-200 rounded-2xl shadow-sm divide-y divide-stone-100" id="taskList"></section>
     </div>
 
     <!-- ================= TAB 3: LIST VENDOR ================= -->
     <div id="tab-vendors" class="tab-panel hidden space-y-6">
-      <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+      <section class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
         <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Vendor</h2>
         <form id="vendorForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <input id="vendorName" type="text" required placeholder="Nama Vendor (mis. Lumina Photo)"
-            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            class="px-3.5 py-2 text-sm border border-stone-300 rounded-xl" />
           <input id="vendorCategory" type="text" required placeholder="Kategori (Catering, MUA, WO)"
-            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-          <select id="vendorLokasi" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            class="px-3.5 py-2 text-sm border border-stone-300 rounded-xl" />
+          <select id="vendorLokasi" class="px-3.5 py-2 text-sm border border-stone-300 rounded-xl bg-white">
             <option value="Subang">Subang</option>
             <option value="Jember">Jember</option>
             <option value="Subang/Jember">Subang/Jember</option>
           </select>
-          <select id="vendorStatus" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+          <select id="vendorStatus" class="px-3.5 py-2 text-sm border border-stone-300 rounded-xl bg-white">
             <option value="Survey">Survey</option>
             <option value="DP Terbayar">DP Terbayar</option>
             <option value="Lunas">Lunas</option>
           </select>
           <input id="vendorPhone" type="tel" placeholder="No. WA Vendor"
-            class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+            class="px-3.5 py-2 text-sm border border-stone-300 rounded-xl" />
           <input id="vendorNotes" type="text" placeholder="Catatan paket / pic"
-            class="sm:col-span-2 px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800">
+            class="sm:col-span-2 px-3.5 py-2 text-sm border border-stone-300 rounded-xl" />
+          <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-full bg-emerald-700 text-white hover:bg-emerald-800">
             Simpan Vendor
           </button>
         </form>
       </section>
 
-      <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-x-auto">
+      <section class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-x-auto">
         <table class="w-full text-sm text-left">
           <thead class="bg-stone-50 text-stone-600 text-xs uppercase border-b border-stone-200">
             <tr>
@@ -436,13 +461,13 @@
     <div id="tab-budget" class="tab-panel hidden space-y-6">
 
       <!-- Sub-menu Budget -->
-      <div class="inline-flex rounded-xl bg-stone-200/70 p-1 gap-1">
+      <div class="inline-flex rounded-full bg-stone-200/70 p-1 gap-1">
         <button type="button" data-budget-sub="pos" id="subbtn-pos"
-          class="px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white shadow-sm transition">
+          class="px-4 py-2 text-sm font-semibold rounded-full bg-amber-700 text-white shadow-xs transition">
           1. Pos Budget
         </button>
         <button type="button" data-budget-sub="couple" id="subbtn-couple"
-          class="px-4 py-2 text-sm font-semibold rounded-lg text-stone-700 hover:bg-white/70 transition">
+          class="px-4 py-2 text-sm font-semibold rounded-full text-stone-700 hover:bg-white/70 transition">
           2. Budget Pasangan
         </button>
       </div>
@@ -450,53 +475,53 @@
       <!-- SUB-MENU 1: POS BUDGET -->
       <div id="budget-sub-pos" class="budget-subpanel space-y-6">
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs">
             <p class="text-xs text-stone-500 font-medium">Total Estimasi</p>
-            <p id="budgetEst" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
+            <p id="budgetEst" class="text-xl font-bold text-stone-900 mt-1 tabular-nums">Rp 0</p>
           </div>
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs">
             <p class="text-xs text-stone-700 font-medium">Total Realisasi</p>
-            <p id="budgetActual" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
+            <p id="budgetActual" class="text-xl font-bold text-stone-900 mt-1 tabular-nums">Rp 0</p>
           </div>
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs">
             <p class="text-xs text-stone-500 font-medium">Selisih (Realisasi - Est)</p>
-            <p id="budgetDiff" class="text-xl font-bold text-emerald-700 mt-1">Rp 0</p>
+            <p id="budgetDiff" class="text-xl font-bold text-emerald-700 mt-1 tabular-nums">Rp 0</p>
             <p id="budgetDiffNote" class="text-[11px] text-stone-500 mt-0.5">Sesuai estimasi</p>
           </div>
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs">
             <p class="text-xs text-amber-700 font-medium">Sudah Dibayar</p>
-            <p id="budgetPaid" class="text-xl font-bold text-amber-700 mt-1">Rp 0</p>
+            <p id="budgetPaid" class="text-xl font-bold text-amber-700 mt-1 tabular-nums">Rp 0</p>
           </div>
         </section>
 
-        <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+        <section class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
           <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Pos Budget</h2>
           <form id="budgetForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
             <input id="budgetName" type="text" required placeholder="Pos (mis. Catering)"
-              class="lg:col-span-2 px-3 py-2 text-sm border border-stone-300 rounded-lg" />
-            <select id="budgetLokasi" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              class="lg:col-span-2 px-3.5 py-2 text-sm border border-stone-300 rounded-xl" />
+            <select id="budgetLokasi" class="px-3.5 py-2 text-sm border border-stone-300 rounded-xl bg-white">
               <option value="Subang">Subang</option>
               <option value="Jember">Jember</option>
               <option value="Subang/Jember">Subang/Jember</option>
             </select>
             <input id="budgetEstInput" type="number" min="0" required placeholder="Estimasi (Rp)"
-              class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+              class="px-3.5 py-2 text-sm border border-stone-300 rounded-xl" />
             <input id="budgetActualInput" type="number" min="0" value="0" placeholder="Realisasi (Rp)"
-              class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+              class="px-3.5 py-2 text-sm border border-stone-300 rounded-xl" />
             <input id="budgetPaidInput" type="number" min="0" value="0" placeholder="Dibayar (Rp)"
-              class="px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+              class="px-3.5 py-2 text-sm border border-stone-300 rounded-xl" />
             <div class="sm:col-span-2 lg:col-span-6 flex justify-end">
-              <button type="submit" class="w-full sm:w-auto px-5 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white hover:bg-amber-800">
+              <button type="submit" class="w-full sm:w-auto px-5 py-2 text-sm font-semibold rounded-full bg-amber-700 text-white hover:bg-amber-800">
                 Tambah Pos Budget
               </button>
             </div>
           </form>
         </section>
 
-        <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
+        <section class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
           <div class="p-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-medium text-stone-500">Daftar Pos Budget</span>
-            <select id="filterBudgetLokasi" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+            <select id="filterBudgetLokasi" class="px-3.5 py-2 text-sm border border-stone-300 rounded-full bg-white">
               <option value="all">Semua Lokasi</option>
               <option value="Subang">Subang</option>
               <option value="Jember">Jember</option>
@@ -526,33 +551,33 @@
       <!-- SUB-MENU 2: BUDGET PASANGAN -->
       <div id="budget-sub-couple" class="budget-subpanel hidden space-y-6">
         <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs">
             <p class="text-xs text-stone-500 font-medium">Total Dana Pasangan</p>
-            <p id="coupleTotalDana" class="text-xl font-bold text-stone-900 mt-1">Rp 0</p>
+            <p id="coupleTotalDana" class="text-xl font-bold text-stone-900 mt-1 tabular-nums">Rp 0</p>
           </div>
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs">
             <p class="text-xs text-sky-700 font-medium">Total Pria</p>
-            <p id="coupleTotalPria" class="text-xl font-bold text-sky-700 mt-1">Rp 0</p>
+            <p id="coupleTotalPria" class="text-xl font-bold text-sky-700 mt-1 tabular-nums">Rp 0</p>
           </div>
-          <div class="bg-white border border-stone-200 rounded-xl p-4 shadow-sm">
+          <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs">
             <p class="text-xs text-rose-700 font-medium">Total Wanita</p>
-            <p id="coupleTotalWanita" class="text-xl font-bold text-rose-700 mt-1">Rp 0</p>
+            <p id="coupleTotalWanita" class="text-xl font-bold text-rose-700 mt-1 tabular-nums">Rp 0</p>
           </div>
         </section>
 
-        <section class="bg-white border border-stone-200 rounded-xl p-5 shadow-sm">
+        <section class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
           <h2 class="font-serif-title text-lg font-semibold text-stone-900 mb-4">Tambah Budget Pasangan</h2>
           <form id="coupleBudgetForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">Kategori *</label>
-              <select id="coupleKategori" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <select id="coupleKategori" class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-xl bg-white">
                 <option value="Pria">Pria</option>
                 <option value="Wanita">Wanita</option>
               </select>
             </div>
             <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">Sumber Kantong *</label>
-              <select id="coupleSumber" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <select id="coupleSumber" class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-xl bg-white">
                 <option value="Saham">Saham</option>
                 <option value="Tabungan">Tabungan</option>
                 <option value="Reksadana">Reksadana</option>
@@ -562,31 +587,31 @@
             <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">Dana (Rp) *</label>
               <input id="coupleDanaInput" type="number" min="0" required placeholder="Contoh: 50000000"
-                class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+                class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-xl" />
             </div>
             <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">Catatan</label>
               <input id="coupleNotesInput" type="text" placeholder="Opsional (mis. BCA / Bibit)"
-                class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg" />
+                class="w-full px-3.5 py-2 text-sm border border-stone-300 rounded-xl" />
             </div>
             <div class="flex items-end">
-              <button type="submit" class="w-full px-5 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white hover:bg-amber-800">
+              <button type="submit" class="w-full px-5 py-2 text-sm font-semibold rounded-full bg-amber-700 text-white hover:bg-amber-800">
                 Simpan Dana
               </button>
             </div>
           </form>
         </section>
 
-        <section class="bg-white border border-stone-200 rounded-xl shadow-sm overflow-hidden">
+        <section class="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
           <div class="p-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-medium text-stone-500">Daftar Budget Pasangan</span>
             <div class="flex flex-wrap gap-2">
-              <select id="filterCoupleKategori" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <select id="filterCoupleKategori" class="px-3.5 py-2 text-sm border border-stone-300 rounded-full bg-white">
                 <option value="all">Semua Kategori</option>
                 <option value="Pria">Pria</option>
                 <option value="Wanita">Wanita</option>
               </select>
-              <select id="filterCoupleSumber" class="px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+              <select id="filterCoupleSumber" class="px-3.5 py-2 text-sm border border-stone-300 rounded-full bg-white">
                 <option value="all">Semua Sumber Kantong</option>
                 <option value="Saham">Saham</option>
                 <option value="Tabungan">Tabungan</option>
@@ -739,11 +764,11 @@
       const posBtn = document.getElementById("subbtn-pos");
       const coupleBtn = document.getElementById("subbtn-couple");
       posBtn.className = activeBudgetSub === "pos"
-        ? "px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white shadow-sm transition"
-        : "px-4 py-2 text-sm font-semibold rounded-lg text-stone-700 hover:bg-white/70 transition";
+        ? "px-4 py-2 text-sm font-semibold rounded-full bg-amber-700 text-white shadow-xs transition"
+        : "px-4 py-2 text-sm font-semibold rounded-full text-stone-700 hover:bg-white/70 transition";
       coupleBtn.className = activeBudgetSub === "couple"
-        ? "px-4 py-2 text-sm font-semibold rounded-lg bg-amber-700 text-white shadow-sm transition"
-        : "px-4 py-2 text-sm font-semibold rounded-lg text-stone-700 hover:bg-white/70 transition";
+        ? "px-4 py-2 text-sm font-semibold rounded-full bg-amber-700 text-white shadow-xs transition"
+        : "px-4 py-2 text-sm font-semibold rounded-full text-stone-700 hover:bg-white/70 transition";
 
       if (activeBudgetSub === "couple" && !loaded.coupleBudget) fetchCoupleBudget();
     }
@@ -885,7 +910,7 @@
         const errHtml = `<tr><td colspan="7" class="px-4 py-8 text-center text-rose-600">Gagal mengambil data Guests dari Google Sheet.</td></tr>`;
         document.getElementById("guestTableBody").innerHTML = errHtml;
         document.getElementById("guestMobileList").innerHTML =
-          `<div class="px-4 py-8 text-center text-sm text-rose-600">Gagal mengambil data Guests dari Google Sheet.</div>`;
+          `<div class="px-4 py-8 text-center text-sm text-rose-600 bg-white rounded-2xl border border-rose-200">Gagal mengambil data Guests dari Google Sheet.</div>`;
       }
     }
 
@@ -966,9 +991,9 @@
     }
 
     function badgeStatus(status) {
-      if (status === "confirmed") return `<span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">Hadir</span>`;
-      if (status === "declined") return `<span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">Tidak Hadir</span>`;
-      return `<span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-stone-100 text-stone-700 border border-stone-200 whitespace-nowrap">pending</span>`;
+      if (status === "confirmed") return `<span class="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/90 whitespace-nowrap">Hadir</span>`;
+      if (status === "declined") return `<span class="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-rose-50 text-rose-700 border border-rose-200/90 whitespace-nowrap">Tidak Hadir</span>`;
+      return `<span class="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-amber-50/90 text-amber-800 border border-amber-200/80 whitespace-nowrap">pending</span>`;
     }
 
     function renderStats() {
@@ -1010,15 +1035,15 @@
 
       if (!pageItems.length) {
         tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-10 text-center text-stone-400">Belum ada data tamu yang cocok.</td></tr>`;
-        mobileList.innerHTML = `<div class="px-4 py-10 text-center text-sm text-stone-400">Belum ada data tamu yang cocok.</div>`;
+        mobileList.innerHTML = `<div class="px-4 py-10 text-center text-sm text-stone-400 bg-white rounded-2xl border border-stone-200/80">Belum ada data tamu yang cocok.</div>`;
       } else {
         tbody.innerHTML = pageItems.map(g => {
           const wa = formatWALink(g.phone, g.name);
-          return `<tr class="hover:bg-stone-50">
+          return `<tr class="hover:bg-stone-50/80 transition">
             <td class="px-4 py-3"><div class="font-semibold text-stone-900">${escapeHtml(g.name)}</div><div class="text-xs text-stone-500">${escapeHtml(g.phone || "-")}</div></td>
             <td class="px-4 py-3">${escapeHtml(g.category || "Umum")}</td>
             <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(g.lokasi || "-")}</td>
-            <td class="px-4 py-3 text-center font-medium">${Number(g.pax) || 1}</td>
+            <td class="px-4 py-3 text-center font-medium tabular-nums">${Number(g.pax) || 1}</td>
             <td class="px-4 py-3">${badgeStatus(g.rsvp_status)}</td>
             <td class="px-4 py-3 text-xs text-stone-600">${escapeHtml(g.notes || "-")}</td>
             <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
@@ -1036,37 +1061,37 @@
           const pax = Number(g.pax) || 1;
           const meta = [g.category || "Umum", g.lokasi || "-"].join(" - ");
 
-          return `<div class="bg-white">
+          return `<div class="rounded-2xl border ${isOpen ? "border-emerald-700/35 bg-white shadow-sm" : "border-stone-200/85 bg-white shadow-2xs"} overflow-hidden transition">
             <button type="button" onclick="toggleGuestDetail('${escapeJs(g.id)}')"
-              class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-stone-50 transition">
+              class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-stone-50/70 transition">
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-semibold text-base text-stone-900 truncate">${escapeHtml(g.name)}</span>
+                  <span class="font-semibold text-[15px] text-stone-900 truncate">${escapeHtml(g.name)}</span>
                   ${badgeStatus(g.rsvp_status)}
                 </div>
-                <p class="text-xs text-stone-500 mt-0.5 truncate">${escapeHtml(meta)}</p>
+                <p class="text-xs text-stone-500 mt-1 truncate">${escapeHtml(meta)}</p>
               </div>
               <div class="flex items-center gap-2.5 shrink-0">
-                <span class="text-sm font-medium text-stone-700 whitespace-nowrap">${pax} pax</span>
-                <span class="text-lg leading-none text-stone-500 transition-transform ${isOpen ? "rotate-90 text-stone-900" : ""}" aria-hidden="true">&gt;</span>
+                <span class="px-2.5 py-1 rounded-full bg-stone-100 text-xs font-semibold text-stone-700 tabular-nums whitespace-nowrap">${pax} pax</span>
+                <span class="w-7 h-7 rounded-full border ${isOpen ? "border-emerald-700 bg-emerald-50 text-emerald-700 rotate-90" : "border-stone-200 bg-[#fcfbf9] text-stone-600"} flex items-center justify-center text-sm font-semibold transition-all" aria-hidden="true">&gt;</span>
               </div>
             </button>
             ${isOpen ? `
-              <div class="px-4 pb-4 pt-2 bg-stone-50/80 border-t border-stone-100 text-xs space-y-2.5">
-                <div class="grid grid-cols-2 gap-2">
-                  <div>
-                    <span class="text-stone-400 block">No. WhatsApp</span>
-                    <span class="font-medium text-stone-800">${escapeHtml(g.phone || "-")}</span>
+              <div class="px-4 pb-4 pt-3 bg-[#f7f9f7] border-t border-stone-200/70 text-xs space-y-3">
+                <div class="grid grid-cols-1 gap-2">
+                  <div class="px-3 py-2 rounded-xl bg-white border border-stone-200/70 flex items-center justify-between gap-2">
+                    <span class="text-stone-400">WhatsApp</span>
+                    <span class="font-medium text-stone-800 tabular-nums">${escapeHtml(g.phone || "-")}</span>
                   </div>
-                  <div>
-                    <span class="text-stone-400 block">Catatan</span>
-                    <span class="font-medium text-stone-800">${escapeHtml(g.notes || "-")}</span>
+                  <div class="px-3 py-2 rounded-xl bg-white border border-stone-200/70 flex items-start justify-between gap-3">
+                    <span class="text-stone-400 shrink-0">Catatan</span>
+                    <span class="font-medium text-stone-800 text-right">${escapeHtml(g.notes || "-")}</span>
                   </div>
                 </div>
-                <div class="flex items-center justify-end gap-3 pt-1">
-                  ${wa ? `<a href="${wa}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">WA</a>` : ""}
-                  <button type="button" onclick="editGuest('${escapeJs(g.id)}')" class="px-3 py-1.5 rounded-lg bg-white text-stone-800 border border-stone-300 font-semibold">Edit</button>
-                  <button type="button" onclick="deleteGuest('${escapeJs(g.id)}', '${escapeJs(g.name)}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-semibold">Hapus</button>
+                <div class="flex items-center justify-end gap-2">
+                  ${wa ? `<a href="${wa}" target="_blank" class="px-3.5 py-1.5 rounded-full bg-emerald-700 text-white font-semibold shadow-2xs hover:bg-emerald-800 transition">WA</a>` : ""}
+                  <button type="button" onclick="editGuest('${escapeJs(g.id)}')" class="px-3.5 py-1.5 rounded-full bg-white text-stone-800 border border-stone-300 font-semibold hover:bg-stone-50 transition">Edit</button>
+                  <button type="button" onclick="deleteGuest('${escapeJs(g.id)}', '${escapeJs(g.name)}')" class="px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-semibold hover:bg-rose-100 transition">Hapus</button>
                 </div>
               </div>
             ` : ""}
@@ -1167,7 +1192,7 @@
         <label class="flex items-center gap-3 cursor-pointer">
           <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask('${escapeJs(t.id)}')" class="w-4 h-4 rounded" />
           <span class="${t.done ? "line-through text-stone-400" : "text-stone-900 font-medium"} text-sm">${escapeHtml(t.title)}</span>
-          <span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">${escapeHtml(t.lokasi)}</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600">${escapeHtml(t.lokasi)}</span>
         </label>
         <button type="button" onclick="deleteTask('${escapeJs(t.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>
       </div>`).join("");
@@ -1237,7 +1262,7 @@
         <td class="px-4 py-3 font-semibold">${escapeHtml(v.name)}<div class="text-xs text-stone-500">${escapeHtml(v.phone || "-")}</div></td>
         <td class="px-4 py-3">${escapeHtml(v.category)}</td>
         <td class="px-4 py-3">${escapeHtml(v.lokasi)}</td>
-        <td class="px-4 py-3"><span class="px-2 py-0.5 text-xs rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(v.status)}</span></td>
+        <td class="px-4 py-3"><span class="px-2.5 py-0.5 text-xs rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(v.status)}</span></td>
         <td class="px-4 py-3 text-xs text-stone-600">${escapeHtml(v.notes || "-")}</td>
         <td class="px-4 py-3 text-right"><button type="button" onclick="deleteVendor('${escapeJs(v.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button></td>
       </tr>`).join("");
@@ -1316,13 +1341,13 @@
       const noteEl = document.getElementById("budgetDiffNote");
       diffEl.textContent = formatDiffRp(diff);
       if (diff > 0) {
-        diffEl.className = "text-xl font-bold text-rose-700 mt-1";
+        diffEl.className = "text-xl font-bold text-rose-700 mt-1 tabular-nums";
         noteEl.textContent = "Over budget dari estimasi";
       } else if (diff < 0) {
-        diffEl.className = "text-xl font-bold text-emerald-700 mt-1";
+        diffEl.className = "text-xl font-bold text-emerald-700 mt-1 tabular-nums";
         noteEl.textContent = "Hemat dari estimasi";
       } else {
-        diffEl.className = "text-xl font-bold text-stone-700 mt-1";
+        diffEl.className = "text-xl font-bold text-stone-700 mt-1 tabular-nums";
         noteEl.textContent = "Sesuai estimasi";
       }
 
@@ -1345,10 +1370,10 @@
         return `<tr class="hover:bg-stone-50">
           <td class="px-4 py-3 font-medium">${escapeHtml(b.name)}</td>
           <td class="px-4 py-3 whitespace-nowrap">${escapeHtml(b.lokasi || "Subang")}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap">${formatRp(bEst)}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap">${formatRp(bAct)}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap font-semibold ${diffCls}">${formatDiffRp(bDiff)}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap text-amber-700 font-medium">${formatRp(bPaid)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap tabular-nums">${formatRp(bEst)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap tabular-nums">${formatRp(bAct)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap font-semibold tabular-nums ${diffCls}">${formatDiffRp(bDiff)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap text-amber-700 font-medium tabular-nums">${formatRp(bPaid)}</td>
           <td class="px-4 py-3 text-right whitespace-nowrap">
             <button type="button" onclick="deleteBudget('${escapeJs(b.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>
           </td>
@@ -1437,7 +1462,7 @@
         return `<tr class="hover:bg-stone-50">
           <td class="px-4 py-3 whitespace-nowrap">${katBadge}</td>
           <td class="px-4 py-3 whitespace-nowrap font-medium">${escapeHtml(b.sumber_kantong)}</td>
-          <td class="px-4 py-3 text-right whitespace-nowrap font-semibold text-stone-900">${formatRp(b.dana)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap font-semibold text-stone-900 tabular-nums">${formatRp(b.dana)}</td>
           <td class="px-4 py-3 text-xs text-stone-600">${escapeHtml(b.notes || "-")}</td>
           <td class="px-4 py-3 text-right whitespace-nowrap">
             <button type="button" onclick="deleteCoupleBudget('${escapeJs(b.id)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>
@@ -1467,3 +1492,5 @@
   </script>
 </body>
 </html>
+
+```
